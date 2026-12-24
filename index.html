@@ -29,7 +29,7 @@ button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;b
 #frase{bottom:150px;left:50%;z-index:5;width:min(80%,360px);box-sizing:border-box;padding:18px 22px;transform:translateX(-50%) scale(.9);background:rgba(30,8,24,.85);border:1px solid #ff8fb8;border-radius:18px;text-align:center;font:italic 20px/1.4 Georgia,serif;color:#ffe3ee;box-shadow:0 0 30px #ff4f9455;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
 #frase.on{pointer-events:auto;opacity:1;transform:translateX(-50%) scale(1)}
 body.fon #cita{opacity:0!important}
-#pista{top:12px;width:68%;left:16%;text-align:center;pointer-events:none;transition:opacity 1s}
+#pista{top:12px;width:calc(100% - 170px);left:85px;text-align:center;pointer-events:none;transition:opacity 1s}
 #intro{top:0;left:0;width:100%;height:100%;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 18% 28%,#5a1a2699 0,transparent 42%),radial-gradient(circle at 82% 72%,#4a2418aa 0,transparent 45%),radial-gradient(circle at 50% 50%,#2a0e14 0,#16070b 60%,#070304 100%);background-size:140% 140%,140% 140%,100% 100%;animation:aurora 14s ease-in-out infinite alternate;transition:opacity 1.8s}
 @keyframes aurora{from{background-position:0% 0%,100% 100%,0 0}to{background-position:100% 100%,0% 0%,0 0}}
 #intro.fuera{opacity:0;pointer-events:none}
@@ -70,8 +70,15 @@ body.fon #cita{opacity:0!important}
 #amor3 .co{color:#ff7fa6;text-shadow:0 0 14px #ff4f94}
 #amor3 small{display:block;margin-top:4px;font:italic 500 clamp(16px,4.4vw,21px)/1.3 'Cormorant Garamond',Georgia,serif;color:#f6d6da;letter-spacing:.02em;text-shadow:0 0 8px #000}
 body.universo #amor3{opacity:1}
-body.universo #hud,body.universo #pista,body.universo #ver,body.universo #cita,body.universo #seguir,body.universo #rep,body.universo #pausa{display:none!important}
+body.universo #hud,body.universo #ver,body.universo #cita,body.universo #seguir,body.universo #rep,body.universo #pausa{display:none!important}
 body.fon #amor3{opacity:0!important}
+#cierre{top:0;left:0;width:100%;height:100%;z-index:70;background:radial-gradient(circle at 50% 42%,rgba(64,18,42,.55) 0,rgba(10,4,14,.93) 72%);opacity:0;pointer-events:none;transition:opacity 2.2s}
+#cierre.on{opacity:1;pointer-events:auto}
+#cierreCv,#cierreCv2{position:absolute;inset:0;width:100%;height:100%}
+#cierreTxt{position:absolute;left:0;width:100%;text-align:center;font:400 clamp(36px,10vw,64px)/1.2 'Great Vibes','Dancing Script',cursive;color:#fff1e6;text-shadow:0 0 18px #e0708a,0 0 4px #000;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#cierreTxt.on{opacity:1}
+#seguirExp{bottom:18px;left:50%;transform:translateX(-50%);background:none;border:1px solid #c9647e88;color:#f6d6da;border-radius:20px;padding:8px 18px;font:italic 500 18px 'Cormorant Garamond',Georgia,serif;opacity:0;pointer-events:none;transition:opacity 2s}
+#seguirExp.on{opacity:.85;pointer-events:auto}
 #foto{top:0;left:0;width:100%;height:100%;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(8,3,10,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .6s}
 #foto.on{opacity:1;pointer-events:auto}
 #marcoFoto{position:static;background:#fff6ee;padding:14px 14px 8px;border-radius:6px;box-shadow:0 0 50px #e0708a88,0 12px 40px #000;transform:rotate(-3deg) scale(.9);transition:transform .7s;max-width:86vw;box-sizing:border-box}
@@ -83,10 +90,27 @@ body.fon #amor3{opacity:0!important}
 #volver{left:14px;right:auto;bottom:14px;opacity:0;pointer-events:none;transition:opacity .6s;z-index:7}
 #volver.on{opacity:1;pointer-events:auto}
 body:not(.universo) #volver{display:none}
+#poema{top:0;left:0;width:100%;height:100%;z-index:75;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;box-sizing:border-box;background:rgba(8,3,12,.74);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .6s}
+#poema.on{opacity:1;pointer-events:auto}
+#poemaCard{position:static;width:min(90vw,520px);max-height:calc(100% - 140px);overflow-y:auto;box-sizing:border-box;padding:20px 24px 26px;background:linear-gradient(180deg,rgba(52,17,28,.9),rgba(26,9,15,.92));border:1px solid #c9647e88;border-radius:20px;box-shadow:0 0 40px #c9647e44;transform:translateY(14px) scale(.97);transition:transform .7s}
+#poema.on #poemaCard{transform:none}
+#poemaTit{position:static;text-align:center;font:400 36px 'Great Vibes',cursive;color:#f3b8c4;margin-bottom:6px}
+#poemaTxt{position:static;white-space:pre-line;text-align:center;font:italic 500 clamp(19px,5vw,23px)/1.6 'Cormorant Garamond',Georgia,serif;color:#fff1e6}
+#poemaSalir,#fotoSalir{position:static}
+#foto{flex-direction:column;gap:10px}
+#cartaTxt{position:static}
+#carta{position:static;display:none;width:min(90vw,560px);max-height:calc(100vh - 210px);overflow-y:auto;box-sizing:border-box;padding:22px 24px 10px;background:rgba(28,9,14,.6);border:1px solid #c9647e66;border-radius:20px;box-shadow:0 0 36px #c9647e33}
+#carta.on{display:block;animation:aparece 1.4s forwards}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.cp{position:static;margin:0 0 16px;text-align:left;font:italic 500 clamp(19px,5vw,23px)/1.6 'Cormorant Garamond',Georgia,serif;color:#fff1e6;opacity:0;transform:translateY(10px);transition:opacity 1.6s,transform 1.6s}
+.cp.on{opacity:1;transform:none}
+#cartaSig{position:fixed;display:none;bottom:16px;left:50%;transform:translateX(-50%);margin:0;z-index:3}
+#cartaSig.on{display:flex;animation:aparece 1.4s forwards}
+#navidad.leyendo #tit2,#navidad.leyendo #linea2{display:none}
 </style>
 </head>
 <body>
-<div id="navidad"><canvas id="nieve"></canvas><canvas id="forma2"></canvas><div id="tit2"></div><div id="linea2"></div></div>
+<div id="navidad"><canvas id="nieve"></canvas><canvas id="forma2"></canvas><div id="tit2"></div><div id="linea2"></div><div id="carta"><div id="cartaTxt"></div></div><button id="cartaSig" class="cor"><i>♥</i><small>Continuar</small></button></div>
 <div id="intro"><canvas id="fondo"></canvas><canvas id="forma"></canvas><svg id="trazo" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d3b0"/><stop offset="1" stop-color="#e0708a"/></linearGradient></defs><path id="trazoPath" d="M50 84C-18 38 14 -6 50 24 86 -6 118 38 50 84z" fill="none" stroke="url(#gt)" stroke-width="1.4" stroke-linecap="round" pathLength="1"/></svg><div id="titulo">Para ti</div><div id="linea"></div><div id="puntos"></div><button id="entrar" class="gran">Entrar</button></div>
 <div id="hud"><b id="n">0</b>veces te amo</div>
 <div id="ver"><strong></strong><br><small></small></div>
@@ -97,7 +121,9 @@ body:not(.universo) #volver{display:none}
 <button id="seguir">Continuar</button>
 <div id="amor3">Te amo en todos los universos <span class="co">♥</span><small>Cada estrella guarda un mensaje para ti. Empieza por la más brillante, en el centro ✦</small></div>
 <button id="volver" class="cor"><i>◎</i><small>Universo</small></button>
-<div id="foto"><div id="marcoFoto"><img id="fotoImg" alt="Nuestra foto"><div id="fotoVacia">Aquí aparecerá tu foto ♥<small>Sube una imagen llamada foto.jpg junto a index.html</small></div><p>Mi estrella más brillante ♥</p></div></div>
+<div id="poema"><div id="poemaCard"><div id="poemaTit"></div><div id="poemaTxt"></div></div><button id="poemaSalir" class="cor"><i>✕</i><small>Elegir otra estrella</small></button></div>
+<div id="foto"><div id="marcoFoto"><img id="fotoImg" alt="Nuestra foto"><div id="fotoVacia">Aquí aparecerá tu foto ♥<small>Sube una imagen llamada foto.jpg junto a index.html</small></div><p>Mi estrella más brillante ♥</p></div><button id="fotoSalir" class="cor"><i>✕</i><small>Elegir otra estrella</small></button></div>
+<div id="cierre"><canvas id="cierreCv"></canvas><canvas id="cierreCv2"></canvas><div id="cierreTxt"></div><button id="seguirExp">Seguir explorando</button></div>
 <audio id="mus" src="cancion.mp3.mp3" preload="auto"></audio>
 <button id="son" class="cor"><i>♪</i><small>Música</small></button>
 <button id="lista" class="cor"><i>♫</i><small>Canciones</small></button>
@@ -269,17 +295,93 @@ function nieveLoop(){
     c.globalCompositeOperation='source-over'; c.globalAlpha=1;
   })(antes);
 }
+function cierre(){
+  const el=document.getElementById('cierre'), cvA=document.getElementById('cierreCv'), cvB=document.getElementById('cierreCv2'), txt=document.getElementById('cierreTxt'), btn=document.getElementById('seguirExp');
+  el.classList.add('on'); txt.innerHTML=''; txt.classList.remove('on'); btn.classList.remove('on');
+  delete cvA.dataset.fin; cvA.getContext('2d').setTransform(1,0,0,1,0,0);
+  const W=cvB.width=innerWidth, H=cvB.height=innerHeight, g=cvB.getContext('2d');
+  const sp=['#d9577a','#ee93a8','#f8cdd0','#fff4e6'].map(c=>{const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d');
+    q.translate(24,24); q.shadowColor=c; q.shadowBlur=7; q.fillStyle=c; q.beginPath(); q.moveTo(0,10); q.bezierCurveTo(16,-1,10,-14,0,-6); q.bezierCurveTo(-10,-14,-16,-1,0,10); q.fill(); return o;});
+  const bri=(()=>{const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d'); q.translate(24,24); q.shadowColor='#fff'; q.shadowBlur=6; q.fillStyle='#fff';
+    for(let k=0;k<4;k++){q.rotate(Math.PI/2); q.beginPath(); q.moveTo(-2.5,0); q.lineTo(0,-20); q.lineTo(2.5,0); q.fill();} return o;})();
+  const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, lim=x=>Math.max(0,Math.min(1,x));
+  const arrancar=()=>{
+    // 2) "Te amo" se arma con corazoncitos y abajo aparece la última frase, rodeados de corazones mágicos
+    const of=document.createElement('canvas'); of.width=W; of.height=H; const o=of.getContext('2d');
+    const fam="'Great Vibes','Dancing Script',cursive"; o.font='240px '+fam;
+    const fs=Math.min(240*(W*.84)/o.measureText('Te amo').width, H*.34), cy=H*.36;
+    o.font=fs+'px '+fam; o.textAlign='center'; o.textBaseline='middle'; o.fillStyle='#fff'; o.fillText('Te amo',W/2,cy);
+    const data=o.getImageData(0,0,W,H).data, maxPts=W<700?1700:2800;
+    let paso=Math.max(3,Math.round(fs/42)), pts;
+    do{ pts=[]; for(let y=0;y<H;y+=paso) for(let x=0;x<W;x+=paso) if(data[(y*W+x)*4+3]>120) pts.push([x+(Math.random()-.5)*paso*.6,y+(Math.random()-.5)*paso*.6]); paso++; }while(pts.length>maxPts);
+    const tam=(paso-1)*1.8;
+    const ps=pts.map(([x,y])=>({tx:x,ty:y,sx:W/2+(Math.random()-.5)*W*.2,sy:H/2+(Math.random()-.5)*H*.2,ta:Math.random()*1.2,tm:Math.random()*1.4,sw:(Math.random()-.5)*240,ph:Math.random()*6.283,tono:Math.random()<.5?1:(Math.random()<.5?2:0)}));
+    const amb=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),v:.012+Math.random()*.03,s:5+Math.random()*10,t:Math.random()<.5?0:1,f:Math.random()*6}));
+    const cMed=cy+fs*.55, ry=fs*.95+H*.05;
+    const orb=Array.from({length:46},(_,i)=>({a:i/46*6.2832,v:(.1+Math.random()*.12)*(i%2?-1:1),rx:.88+Math.random()*.2,ry:.8+Math.random()*.35,s:9+Math.random()*14,t:i%3,f:Math.random()*6}));
+    const bri2=Array.from({length:55},()=>({x:W*(.04+Math.random()*.92),y:cMed+(Math.random()-.5)*ry*2.1,s:10+Math.random()*22,f:Math.random()*6}));
+    txt.style.top=(cy+fs*.52)+'px';
+    const t0=performance.now(); let hayTxt=false, hayBtn=false;
+    (function bucle(now){
+      if(!el.classList.contains('on')) return;
+      requestAnimationFrame(bucle);
+      const T=(now-t0)/1000; g.clearRect(0,0,W,H); g.globalCompositeOperation='lighter';
+      const k=lim((T-3)/3);
+      if(k>0){const gr=g.createRadialGradient(W/2,cMed,0,W/2,cMed,W*.6); gr.addColorStop(0,'rgba(224,112,138,'+(.34*k*(.8+.2*Math.sin(T*3)))+')'); gr.addColorStop(1,'rgba(224,112,138,0)'); g.fillStyle=gr; g.fillRect(0,0,W,H);}
+      for(const a of amb){const y=(((a.y-T*a.v)%1)+1)%1; g.globalAlpha=.3+.22*Math.sin(T*1.6+a.f); const d=a.s*2; g.drawImage(sp[a.t?1:2],a.x*W-d/2,y*H-d/2,d,d);}
+      const lat=1+.012*Math.sin(T*3);
+      for(const p of ps){
+        const e=ease(lim((T-.4-p.tm)/2.6)); let x,y;
+        if(e<1){const dx=p.tx-p.sx, dy=p.ty-p.sy, L=Math.hypot(dx,dy)||1, c=p.sw*Math.sin(Math.PI*e); x=p.sx+dx*e+(-dy/L)*c; y=p.sy+dy*e+(dx/L)*c;}
+        else{x=W/2+(p.tx-W/2)*lat+Math.sin(T*2+p.ph)*1.1; y=cy+(p.ty-cy)*lat+Math.cos(T*2.3+p.ph)*1.1;}
+        const br=T>5?Math.pow(Math.max(0,Math.sin(T*4+p.ph*3)),14):0, d=tam*(1+.8*br)*(e<1?.8:1);
+        g.globalAlpha=lim((T-p.ta)/.5)*(.82+.18*br); g.drawImage(sp[br>.35?3:p.tono],x-d/2,y-d/2,d,d);
+      }
+      // corazones mágicos que giran alrededor del texto, con halo
+      const ko=lim((T-2.2)/2);
+      if(ko>0) for(const q of orb){
+        const a=q.a+T*q.v, x=W/2+Math.cos(a)*W*.44*q.rx, y=cMed+Math.sin(a)*ry*q.ry, d=q.s*2*(1+.15*Math.sin(T*2+q.f));
+        g.globalAlpha=ko*.28; g.drawImage(sp[q.t],x-d,y-d,d*2,d*2);
+        g.globalAlpha=ko*.95; g.drawImage(sp[q.t===0?1:3],x-d/2,y-d/2,d,d);
+      }
+      for(const b of bri2){const a=Math.pow(Math.max(0,Math.sin(T*2+b.f)),3)*ko; if(a<.03) continue; g.globalAlpha=a; const d=b.s*(.6+.6*a); g.drawImage(bri,b.x-d,b.y-d,d*2,d*2);}
+      g.globalAlpha=1;
+      if(T>5.2&&!hayTxt){hayTxt=true; txt.innerHTML=letrasHTML('Eres el amor de mi vida ♥',.06); txt.classList.add('on');}
+      if(T>12&&!hayBtn){hayBtn=true; btn.classList.add('on');}
+    })(t0);
+  };
+  btn.onclick=()=>el.classList.remove('on');
+  const fuentes=(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('200px "Great Vibes"','Te amo'),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).catch(()=>{});
+  // 1) primero el corazón de túnel que se forma y se dispersa, igual que al inicio
+  formacion(cvA,()=>{fuentes.then(()=>setTimeout(arrancar,900));});
+}
 function navidad(){
   navEl.classList.remove('formando2'); navEl.classList.add('on');
   tit2.textContent='Feliz Navidad'; lin2.textContent='';
   nieveLoop();
   let k=0;
   function sig(){
-    if(k>=frasesNavidad.length){setTimeout(corazonMagico,700); return;}
+    if(k>=frasesNavidad.length){setTimeout(carta,700); return;}
     lin2.innerHTML=letrasHTML(frasesNavidad[k++],.05); lin2.classList.add('on');
     setTimeout(()=>{lin2.classList.remove('on'); setTimeout(sig,1000);},4400);
   }
   setTimeout(sig,2200);
+}
+const parrafosCarta=["Feliz Navidad, mi blanquita hermosa. Te hice este pequeño detalle con mucho amor para ti. Alguna vez te dije que te amaba hasta las estrellas y que te daría el universo entero. Decidí plasmar ese amor, creándote todo un universo hecho de todo el amor que tengo por ti; es una pequeña parte de todo lo que siente mi corazoncito por ti...", "Me encantaría estar a tu lado ahora mismo, abrazarte y agarrar tus manitas, acariciar tu carita y robarte unos cuantos besitos. Te extraño mucho.", "Esta Navidad es un poco distinta a las demás. Pasaron cosas que nos alejaron, pero no impidieron que te siga amando demasiado. Quiero verte de nuevo, quiero abrazarte otra vez. Todo este tiempo traté de ser fuerte, te juro que traté, pero no pude; tus ojitos me ganaron, tus labios me tienen atrapado, tus caricias me tienen enviciado, tu voz me tiene encadenado. No quiero amar a nadie más que no seas tú, no quiero a nadie más en mi vida.", "Me gustaría decirte todo lo que pensé durante tanto tiempo, pero las palabras se quedan cortas. Esto es para ti, bonita."];
+function carta(){
+  navEl.classList.add('leyendo');
+  const box=document.getElementById('carta'), cont=document.getElementById('cartaTxt'), bt=document.getElementById('cartaSig');
+  cont.innerHTML=''; bt.classList.remove('on'); box.classList.add('on');
+  let i=0;
+  (function par(){
+    if(i>=parrafosCarta.length){setTimeout(()=>bt.classList.add('on'),2500); return;}
+    const p=document.createElement('p'); p.className='cp'; p.textContent=parrafosCarta[i++]; cont.appendChild(p);
+    if(i===1) setTimeout(()=>bt.classList.add('on'),1800); // el corazón "Continuar" aparece desde el principio
+    requestAnimationFrame(()=>p.classList.add('on'));
+    box.scrollTo({top:box.scrollHeight,behavior:'smooth'});
+    setTimeout(par,Math.max(5200,p.textContent.split(/\s+/).length*400));
+  })();
+  bt.onclick=()=>{box.classList.remove('on'); bt.classList.remove('on'); navEl.classList.remove('leyendo'); corazonMagico();};
 }
 function corazonMagico(){
   navEl.classList.add('formando2');
@@ -292,7 +394,7 @@ const frases = ['Te amo'];
 const pares = [["Inglés", "I love you"], ["Español", "Te amo"], ["Francés", "Je t’aime"], ["Alemán", "Ich liebe dich"], ["Italiano", "Ti amo"], ["Portugués", "Eu te amo"], ["Catalán", "T’estimo"], ["Euskera", "Maite zaitut"], ["Gallego", "Quérote"], ["Neerlandés", "Ik hou van jou"], ["Danés", "Jeg elsker dig"], ["Noruego", "Jeg elsker deg"], ["Sueco", "Jag älskar dig"], ["Islandés", "Ég elska þig"], ["Feroés", "Eg elski teg"], ["Finés", "Minä rakastan sinua"], ["Estonio", "Ma armastan sind"], ["Letón", "Es tevi mīlu"], ["Lituano", "Aš tave myliu"], ["Polaco", "Kocham cię"], ["Checo", "Miluji tě"], ["Eslovaco", "Ľúbim ťa"], ["Húngaro", "Szeretlek"], ["Rumano", "Te iubesc"], ["Croata", "Volim te"], ["Esloveno", "Ljubim te"], ["Serbio", "Волим те"], ["Búlgaro", "Обичам те"], ["Macedonio", "Те сакам"], ["Ruso", "Я тебя люблю"], ["Ucraniano", "Я тебе кохаю"], ["Bielorruso", "Я цябе кахаю"], ["Griego", "Σ’ αγαπώ"], ["Albanés", "Të dua"], ["Turco", "Seni seviyorum"], ["Azerí", "Səni sevirəm"], ["Uzbeko", "Men seni sevaman"], ["Turcomano", "Men seni söýýärin"], ["Kazajo", "Мен сені жақсы көремін"], ["Kirguís", "Мен сени сүйөм"], ["Tártaro", "Мин сине яратам"], ["Mongol", "Би чамд хайртай"], ["Armenio", "Ես սիրում եմ քեզ"], ["Georgiano", "მე შენ მიყვარხარ"], ["Hebreo", "אני אוהב אותך"], ["Yidis", "איך האָב דיך ליב"], ["Árabe", "أحبك"], ["Persa", "دوستت دارم"], ["Urdu", "میں تم سے پیار کرتا ہوں"], ["Pastún", "زه تا سره مینه لرم"], ["Kurdo", "Ez ji te hez dikim"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Maratí", "माझं तुझ्यावर प्रेम आहे"], ["Nepalí", "म तिमीलाई माया गर्छु"], ["Bengalí", "আমি তোমাকে ভালোবাসি"], ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Guyaratí", "હું તને પ્રેમ કરું છું"], ["Tamil", "நான் உன்னை காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Cingalés", "මම ඔයාට ආදරෙයි"], ["Tailandés", "ฉันรักคุณ"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Jemer", "ខ្ញុំស្រលាញ់អ្នក"], ["Birmano", "မင်းကိုချစ်တယ်"], ["Vietnamita", "Anh yêu em"], ["Indonesio", "Aku cinta kamu"], ["Malayo", "Saya cintakan awak"], ["Tagalo", "Mahal kita"], ["Cebuano", "Gihigugma tika"], ["Javanés", "Aku tresna karo kowe"], ["Sundanés", "Abdi bogoh ka anjeun"], ["Mandarín", "我爱你"], ["Cantonés", "我愛你"], ["Japonés", "愛してる"], ["Coreano", "사랑해"], ["Suajili", "Nakupenda"], ["Zulú", "Ngiyakuthanda"], ["Xhosa", "Ndiyakuthanda"], ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"], ["Hausa", "Ina son ki"], ["Igbo", "Ahụrụ m gị n’anya"], ["Amhárico", "እወድሃለሁ"], ["Somalí", "Waan ku jeclahay"], ["Afrikáans", "Ek is lief vir jou"], ["Shona", "Ndinokuda"], ["Setsuana", "Ke a go rata"], ["Sesoto", "Ke a u rata"], ["Lingala", "Nalingi yo"], ["Kinyarwanda", "Ndagukunda"], ["Malgache", "Tiako ianao"], ["Chichewa", "Ndimakukonda"], ["Esperanto", "Mi amas vin"], ["Latín", "Ego te amo"], ["Galés", "Rwy’n dy garu di"], ["Irlandés", "Is breá liom thú"], ["Gaélico escocés", "Tha gaol agam ort"], ["Bretón", "Da garout a ran"], ["Maltés", "Inħobbok"], ["Luxemburgués", "Ech hunn dech gär"], ["Frisón", "Ik hâld fan dy"], ["Corso", "Ti tengu caru"], ["Hawaiano", "Aloha au iā ‘oe"], ["Samoano", "Ou te alofa ia te oe"], ["Tongano", "‘Oku ou ‘ofa atu"], ["Maorí", "Kei te aroha au i a koe"], ["Fiyiano", "Au domoni iko"], ["Criollo haitiano", "Mwen renmen ou"], ["Guaraní", "Rohayhu"], ["Quechua", "Kuyayki"], ["Aimara", "Munsmawa"], ["Náhuatl", "Ni mits tlasojtla"]];
 
 const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(45,1,.1,9000);
@@ -578,7 +680,7 @@ function dibujar(tipo){
     x.beginPath(); x.moveTo(-6,0); x.lineTo(6,0); x.moveTo(0,-6); x.lineTo(0,6); x.stroke(); x.restore();}
   const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
 }
-const frasesFlor={"rosa": ["Te extraño demasiado mi blanquita y no hay hora del día en que no te piense", "Recuerdo cada centímetro de tu carita y la dibujo con los ojos cerrados", "Me hace hace mucha falta sentir tus abrasitos tan calidos y hermosos", "Daría lo que fuera por sentir otra vez tus labios sobre los míos", "Cierro los ojos y todavía te huelo todavía te siento todavía te amo igual", "Quiero besarte la frente, las mejillas y todo lo que me hace falta de ti", "Mi cuerpo te extraña casi tanto como mi corazón", "Quiero volver a dormir con tu cabeza en mi pecho y tu mano sobre la mia", "Cada noche sueño contigo y anhelo despertar a tu lado", "Me quemo por dentro de tantas ganas de abrazarte y besarte", "Eres lo que siempre yo soñe", "Eres el amor de mi vida y la mujer que más amo", "Quiero perderme en tu cuello, en tu perfume, en tu respiración tranquila", "Aún siento tus caricias en mi piel como si fueran de ayer", "Cuando me mirabas, el mundo se detenía y yo solo quería quedarme ahí", "Mis manos extrañan tu cintura y mis labios extrañan tu nombre", "Hay besos que se olvidan, y los tuyos se quedaron viviendo en mí", "Quiero abrazarte tan fuerte que se acomode cada pedacito de nosotros", "Ojalá pudiera apagar el mundo y quedarme contigo hasta que amanezca", "Te deseo con una ternura que no sabía que existía", "Mi piel sigue guardando el lugar exacto donde tú cabías", "Me tiembla el pulso cada vez que imagino tu mano buscando la mía", "Tengo tantas ganas de ti que hasta el silencio me habla de tus labios", "Quiero despertarte con besitos despacio y ver cómo sonríes sin abrir los ojos", "Nada se compara con la sensación de tenerte entre mis brazos", "Extraño hasta el sonido de tu respiración cuando te quedabas dormida conmigo", "Quiero volver a ser el lugar donde descansas y el abrazo donde te escondes", "Mi corazón se acelera nada más de pensar en tu mirada acercándose a mi boca", "Te llevo en la piel, en los labios y en cada rincón donde aún huele a ti", "Hay noches que solo quiero un abrazo tuyo y que el tiempo se olvide de seguir", "Cada latido mío tiene tu nombre escrito por dentro", "No existe distancia que logre apagar lo que mi cuerpo siente por ti", "Te quiero cerquita de mi, porque tu eres mi hogar", "Eres mi deseo más grande y mi calma más profunda al mismo tiempo"], "gerbera": ["Me sé de memoria cada detalle de tus ojitos y todavía me sorprenden", "Tu voz tiene un tono tan hermoso que lo escucho en mi mente cuando no estás", "Recuerdo la forma en que te brillaban los ojitos cuando nos reíamos", "Tu carita sigue siendo la primera imagen que veo cuando cierro los ojos", "Mi blanquita preciosa no paro de enamorarme de ti todos los días", "Me enamoré de tu risa antes de darme cuenta de que ya no podía vivir sin ella", "Tus mejillas suaves son un lugar al que quiero volver cada día", "Hay un tono especial en tu voz cuando dices mi nombre, y es mi sonido favorito", "Tus pestañas, tus cejitas, tu naricita, todo en ti es un poema que quiero leer de nuevo", "Cada vez que sonreías, mi día entero se arreglaba", "Tus ojitos tienen un brillo que ninguna estrella ha logrado imitar", "Recuerdo cómo se te marcaba la sonrisa y cómo se me detenía el corazón", "Me encanta cómo te sonrojas, cómo te ríes de tus propios chistes, cómo eres tú", "Ojalá pudieras verte como te veo yo, porque eres lo más hermoso que conozco y veo", "Hasta tus silencios me parecen hermosos cuando están cerca de mí", "Tu forma de decir mi nombre le da música a todo lo que soy", "Cada detalle tuyo está guardado en mí como un tesoro que nunca voy a perder", "Me acuerdo de tu risa en las mañanas y de cómo todo se iluminaba con ella", "Tu mirada tierna me hizo creer en cosas que antes ni imaginaba", "Con solo mirarte, sentía que todo en mi vida había encontrado su lugar", "Tus manitos pequeñitas encajaban en las mías como si siempre hubieran sido de ellas", "Me gusta hasta la manera en que frunces el ceño cuando algo te preocupa", "Soy feliz solo con recordar cómo se veía tu carita al despertar", "Eres la mujer más preciosa que mis ojos han visto y que mi corazón ha elegido", "Tu voz tranquila era mi paz y no sabía cuánto la necesitaba hasta que me faltó", "Cada gesto tuyo era una pequeña obra de arte que yo tenía la suerte de ver", "Tus ojitos me miraban con tanta ternura que aún me abrigan en las noches", "Me quedé enamorado de tu forma de caminar, de reír y de mirarme", "Si me dieran a escoger una sola cosa, escogería volver a escucharte reír y decirme ya nada ya ujh", "Tu cabello, tu piel, tu perfume, todo en ti es bello y perfecto", "Tu nombre me suena a toda una vida juntos de la mano", "Hasta lo más pequeño de ti, lo recuerdo con una claridad que me hace sonreír", "Me enamoré de ti entera, con tus moquitos, tus ojitos y tu corazoncito de pollito"], "lirio": ["Eres my girl <3, mi blanquita, mi 24 de diciembre, y siempre lo serás", "El 24 de diciembre dejó de ser una fecha y se convirtió en tu nombre para mí", "Contigo aprendí que querer es quedarse, y yo me quedo contigo en cada pensamiento y en cada momento", "Te amo con todo mi corazón, con todo lo que soy y con todo lo que seré", "Estoy completamente enamorado de ti, y no pienso dejar de estarlo", "Mi amor por ti es tan grande que no cabe en un solo idioma", "Si pudiera escoger de nuevo, te elegiría en cada vida y en cada diciembre", "Quiero ser tu hogar, tu abrazo, tu risa, el amor de tu vida y tu esposo", "Te prometo cuidarte, escucharte y quererte como mereces ser querida", "Mi 24 de diciembre favorito sería uno contigo, abrazados viendo el atardecer en ese hermoso parque", "No importa cuánto tarde, mi corazón sabe esperarte con paciencia y con amor", "Quiero que sepas que no hay un solo día en que mi amor por ti no crezca un mucho más", "Eres la persona con la que quiero compartir mis mañanas, mis miedos y mis sueños", "Aprendí a amarte mucho más de lo que ya te amaba, y como no amarte blanquita mía", "Mi corazón tiene tu nombre desde antes de que yo lo supiera", "Quiero cuidarte las alegrías, abrazarte las tristezas y quedarme siempre a tu lado", "Eres mi razón, mi calma, mi hogar y mi más hermoso deseo cumplido", "Si algún día me das la oportunidad, no habrá un solo día en que dude de amarte", "Quiero llenar tu vida de detalles pequeños que te hagan sentir infinitamente querida, amada y cuidada", "Te amo desde lo más profundo del alma y hasta la luna de ida y vuelta en pasitos de tortugita", "Mi mayor sueño eres tu", "Contigo quiero construirlo todo, porque soy tu ingeniero y quiero construir un mundo a tu lado", "Dame un beshito uno chiquirititititititititito shi?", "Eres el amor de mi vida, y mi vida entera quiere decírtelo", "Sigo aquí, con el corazón abierto, esperando que algún día quieras volver a mirarme", "Quiero ser tu persona favorita, hoy, mañana y cada 24 de diciembre", "Nadie me ha hecho sentir lo que tú, y no creo que nadie lo logre jamás", "Si el amor tiene un rostro, es el tuyo, y si tiene una voz, es la tuya", "Te llevo conmigo en cada pensamiento, en cada canción y en cada latido de mi corazón", "Tú no eres un capítulo que se cierra, eres el libro que quiero seguir escribiendo toda mi vida", "Tú y yo no tenemos caminos separados, porque tú eres mi camino", "Dame otro beshito un poquititititito chiquititititititititito shishi?", "Te amo, te amo cien mil veces, un millón de veces, te amo para siempre mi bonita"]};
+const frasesFlor={"rosa": ["Te extraño demasiado mi blanquita y no hay hora del día en que no te piense", "Recuerdo cada centímetro de tu carita y la dibujo con los ojos cerrados", "Me hace mucha falta sentir tus abracitos tan cálidos y hermosos", "Daría lo que fuera por sentir otra vez tus labios sobre los míos", "Cierro los ojos y todavía te huelo, todavía te siento, todavía te amo igual", "Quiero besarte la frente, las mejillas y todo lo que me hace falta de ti", "Mi cuerpo te extraña casi tanto como mi corazón", "Quiero volver a dormir con tu cabeza en mi pecho y tu mano sobre la mía", "Cada noche sueño contigo y anhelo despertar a tu lado", "Me quemo por dentro de tantas ganas de abrazarte y besarte", "Eres lo que siempre soñé", "Eres el amor de mi vida y la mujer que más amo", "Quiero perderme en tu cuello, en tu perfume, en tu respiración tranquila", "Aún siento tus caricias en mi piel como si fueran de ayer", "Cuando me mirabas, el mundo se detenía y yo solo quería quedarme ahí", "Mis manos extrañan tu cintura y mis labios extrañan tu nombre", "Hay besos que se olvidan, y los tuyos se quedaron viviendo en mí", "Quiero abrazarte tan fuerte que se acomode cada pedacito de nosotros", "Ojalá pudiera apagar el mundo y quedarme contigo hasta que amanezca", "Te deseo con una ternura que no sabía que existía", "Mi piel sigue guardando el lugar exacto donde tú cabías", "Me tiembla el pulso cada vez que imagino tu mano buscando la mía", "Tengo tantas ganas de ti que hasta el silencio me habla de tus labios", "Quiero despertarte con besitos despacio y ver cómo sonríes sin abrir los ojos", "Nada se compara con la sensación de tenerte entre mis brazos", "Extraño hasta el sonido de tu respiración cuando te quedabas dormida conmigo", "Quiero volver a ser el lugar donde descansas y el abrazo donde te escondes", "Mi corazón se acelera nada más de pensar en tu mirada acercándose a mi boca", "Te llevo en la piel, en los labios y en cada rincón donde aún huele a ti", "Hay noches que solo quiero un abrazo tuyo y que el tiempo se olvide de seguir", "Cada latido mío tiene tu nombre escrito por dentro", "No existe distancia que logre apagar lo que mi cuerpo siente por ti", "Te quiero cerquita de mí, porque tú eres mi hogar", "Eres mi deseo más grande y mi calma más profunda al mismo tiempo"], "gerbera": ["Me sé de memoria cada detalle de tus ojitos y todavía me sorprenden", "Tu voz tiene un tono tan hermoso que lo escucho en mi mente cuando no estás", "Recuerdo la forma en que te brillaban los ojitos cuando nos reíamos", "Tu carita sigue siendo la primera imagen que veo cuando cierro los ojos", "Mi blanquita preciosa, no paro de enamorarme de ti todos los días", "Me enamoré de tu risa antes de darme cuenta de que ya no podía vivir sin ella", "Tus mejillas suaves son un lugar al que quiero volver cada día", "Hay un tono especial en tu voz cuando dices mi nombre, y es mi sonido favorito", "Tus pestañas, tus cejitas, tu naricita, todo en ti es un poema que quiero leer de nuevo", "Cada vez que sonreías, mi día entero se arreglaba", "Tus ojitos tienen un brillo que ninguna estrella ha logrado imitar", "Recuerdo cómo se te marcaba la sonrisa y cómo se me detenía el corazón", "Me encanta cómo te sonrojas, cómo te ríes de tus propios chistes, cómo eres tú", "Ojalá pudieras verte como te veo yo, porque eres lo más hermoso que conozco y veo", "Hasta tus silencios me parecen hermosos cuando están cerca de mí", "Tu forma de decir mi nombre le da música a todo lo que soy", "Cada detalle tuyo está guardado en mí como un tesoro que nunca voy a perder", "Me acuerdo de tu risa en las mañanas y de cómo todo se iluminaba con ella", "Tu mirada tierna me hizo creer en cosas que antes ni imaginaba", "Con solo mirarte, sentía que todo en mi vida había encontrado su lugar", "Tus manitos pequeñitas encajaban en las mías como si siempre hubieran sido de ellas", "Me gusta hasta la manera en que frunces el ceño cuando algo te preocupa", "Soy feliz solo con recordar cómo se veía tu carita al despertar", "Eres la mujer más preciosa que mis ojos han visto y que mi corazón ha elegido", "Tu voz tranquila era mi paz y no sabía cuánto la necesitaba hasta que me faltó", "Cada gesto tuyo era una pequeña obra de arte que yo tenía la suerte de ver", "Tus ojitos me miraban con tanta ternura que aún me abrigan en las noches", "Me quedé enamorado de tu forma de caminar, de reír y de mirarme", "Si me dieran a escoger una sola cosa, escogería volver a escucharte reír y decirme ya nada ya ujh", "Tu cabello, tu piel, tu perfume, todo en ti es bello y perfecto", "Tu nombre me suena a toda una vida juntos de la mano", "Hasta lo más pequeño de ti, lo recuerdo con una claridad que me hace sonreír", "Me enamoré de ti entera, con tus moquitos, tus ojitos y tu corazoncito de pollito"], "lirio": ["Eres my girl <3, mi blanquita, mi 24 de diciembre, y siempre lo serás", "El 24 de diciembre dejó de ser una fecha y se convirtió en tu nombre para mí", "Contigo aprendí que querer es quedarse, y yo me quedo contigo en cada pensamiento y en cada momento", "Te amo con todo mi corazón, con todo lo que soy y con todo lo que seré", "Estoy completamente enamorado de ti, y no pienso dejar de estarlo", "Mi amor por ti es tan grande que no cabe en un solo idioma", "Si pudiera escoger de nuevo, te elegiría en cada vida y en cada diciembre", "Quiero ser tu hogar, tu abrazo, tu risa, el amor de tu vida y tu esposo", "Te prometo cuidarte, escucharte y quererte como mereces ser querida", "Mi 24 de diciembre favorito sería uno contigo, abrazados viendo el atardecer en ese hermoso parque", "No importa cuánto tarde, mi corazón sabe esperarte con paciencia y con amor", "Quiero que sepas que no hay un solo día en que mi amor por ti no crezca mucho más", "Eres la persona con la que quiero compartir mis mañanas, mis miedos y mis sueños", "Aprendí a amarte mucho más de lo que ya te amaba, y cómo no amarte, blanquita mía", "Mi corazón tiene tu nombre desde antes de que yo lo supiera", "Quiero cuidarte las alegrías, abrazarte las tristezas y quedarme siempre a tu lado", "Eres mi razón, mi calma, mi hogar y mi más hermoso deseo cumplido", "Si algún día me das la oportunidad, no habrá un solo día en que dude de amarte", "Quiero llenar tu vida de detalles pequeños que te hagan sentir infinitamente querida, amada y cuidada", "Te amo desde lo más profundo del alma y hasta la luna de ida y vuelta en pasitos de tortugita", "Mi mayor sueño eres tú", "Contigo quiero construirlo todo, porque soy tu ingeniero y quiero construir un mundo a tu lado", "Dame un beshito uno chiquirititititititititito shi?", "Eres el amor de mi vida, y mi vida entera quiere decírtelo", "Sigo aquí, con el corazón abierto, esperando que algún día quieras volver a mirarme", "Quiero ser tu persona favorita, hoy, mañana y cada 24 de diciembre", "Nadie me ha hecho sentir lo que tú, y no creo que nadie lo logre jamás", "Si el amor tiene un rostro, es el tuyo, y si tiene una voz, es la tuya", "Te llevo conmigo en cada pensamiento, en cada canción y en cada latido de mi corazón", "Tú no eres un capítulo que se cierra, eres el libro que quiero seguir escribiendo toda mi vida", "Tú y yo no tenemos caminos separados, porque tú eres mi camino", "Dame otro beshito un poquititititito chiquititititititititito shishi?", "Te amo, te amo cien mil veces, un millón de veces, te amo para siempre, mi bonita"]};
 const flores=[];
 // 100 flores, cada una con su propia frase
 const texturas={};
@@ -714,6 +816,22 @@ function mostrarFoto(){
   }
   foto.classList.add('on'); foto.onclick=()=>foto.classList.remove('on');
 }
+const poemaEl=document.getElementById('poema'), poemaTit=document.getElementById('poemaTit'), poemaTxt=document.getElementById('poemaTxt'), poemaCard=document.getElementById('poemaCard');
+function abrirPoema(st){
+  poemaTit.textContent='Estrella '+st.userData.num; poemaTxt.textContent=st.userData.texto; poemaCard.scrollTop=0;
+  poemaEl.classList.add('on'); document.body.classList.add('fon');
+}
+function cerrarPoema(){poemaEl.classList.remove('on'); document.body.classList.remove('fon');}
+document.getElementById('poemaSalir').onclick=cerrarPoema;
+poemaEl.addEventListener('click',e=>{if(e.target===poemaEl) cerrarPoema();});
+document.getElementById('fotoSalir').onclick=e=>{e.stopPropagation(); document.getElementById('foto').classList.remove('on');};
+function progreso(){
+  pista.style.opacity=1;
+  pista.textContent='✦ Estrellas '+leidasEst.size+'/'+estrellas.length+' · Universos '+Math.min(visitadas.size,META_UNI)+'/'+META_UNI+' ✦';
+  if(!cierreHecho && estrellas.length && leidasEst.size>=estrellas.length && visitadas.size>=META_UNI){
+    cierreHecho=true; setTimeout(cierre,5500); // deja leer la última tarjeta antes del cierre
+  }
+}
 function tocarEstrella(e){
   const tf=Math.tan(cam.fov*Math.PI/360); let mejor=null, mejorD=1e9;
   for(const st of estrellas){
@@ -728,36 +846,22 @@ function tocarEstrella(e){
       w.project(cam); if(w.z>1) continue;
       const sx=(w.x+1)/2*innerWidth, sy=(1-w.y)/2*innerHeight, lim=Math.max(48,rad*1.1), dd=Math.hypot(sx-e.clientX,sy-e.clientY)/lim;
       if(dd<1&&dd<gd){gd=dd; g=m;}}
-    if(g){ tomar(); vuelo={a:mira.clone(), b:g.getWorldPosition(V(0,0,0)), d0:dist, d1:g.userData.RR*1.7, t:0}; }
+    if(g){ tomar(); visitadas.add(g); progreso(); vuelo={a:mira.clone(), b:g.getWorldPosition(V(0,0,0)), d0:dist, d1:Math.max(g.userData.RR*.6,28), t:0}; }
     return;
   }
-  mejor.userData.k=2;
+  mejor.userData.k=2; leidasEst.add(mejor); progreso();
   if(mejor.userData.foto){mostrarFoto(); return;}
   clearTimeout(ocultar);
-  caja.textContent=mejor.userData.texto; caja.classList.add('on'); document.body.classList.add('fon');
-  ocultar=setTimeout(cerrar,14000);
+  abrirPoema(mejor);
 }
 // ===== Tercera parte: universo hecho de "Te amo" =====
-let modo3=false, t3=0, galaxia=null, finalDesde=0;
+let modo3=false, t3=0, galaxia=null, finalDesde=0, prewarm=false;
 const volverBt=document.getElementById('volver');
 volverBt.onclick=()=>{tomar(); vuelo={a:mira.clone(), b:V(0,0,0), d0:dist, d1:240, t:0, ph0:ph, ph1:1.3, dur:3.2};};
 const seguirBt=document.getElementById('seguir');
 // Textos de las estrellas grandes (cámbialos por los mensajes reales; puedes dejar entre 10 y 12)
-const textosEstrellas=[
-  'Aquí aparecerá el primer mensaje que me envíes ♥',
-  'Aquí aparecerá el segundo mensaje',
-  'Aquí aparecerá el tercer mensaje',
-  'Aquí aparecerá el cuarto mensaje',
-  'Aquí aparecerá el quinto mensaje',
-  'Aquí aparecerá el sexto mensaje',
-  'Aquí aparecerá el séptimo mensaje',
-  'Aquí aparecerá el octavo mensaje',
-  'Aquí aparecerá el noveno mensaje',
-  'Aquí aparecerá el décimo mensaje',
-  'Aquí aparecerá el undécimo mensaje',
-  'Aquí aparecerá el último mensaje ♥'
-];
-const estrellas=[], anillos=[];
+const textosEstrellas=["Un lugar en mi corazón,\nla noche me hace pensar en ti\ny en lo bonito que sería tenerte aquí,\nporque entre millones de millones\nde estrellas brillando\neres a quien quisiera estar abrazando.", "Amor mío, mi mente te\nreproduce, sin importar el\nmomento; te apareces en mis\npensamientos como un\nsuspiro llevado por el viento.\n\nTe volviste mi persona\nfavorita, y no me arrepiento\nde haberte encontrado aquel día,\nporque amarte es algo tan bonito\nque hasta soñarte me llena de alegría.\n\nY si la vida me diera mil caminos\npara escoger, te encontraría de nuevo,\nte volvería a querer, porque\nentre tantas casualidades\ntú eres mi favorita, la que elegiría\nuna y otra vez para compartir toda mi vida.", "Prometo que te diré un millón de veces\nlo especial que eres para mí, porque en ti\nencuentro el brillo de las estrellas y tus risas\nson melodías que danzan en mi corazón,\nun refugio de ternura, un abrazo de pura pasión;\npara mí todo eso son.\n\nEres la luz que ilumina mis días más grises,\nun susurro de esperanza en los momentos difíciles;\nen tus ojos veo sueños, en tus manos la calma,\nporque cada instante a tu lado es un regalo para el alma.\n\nTe llevo en mis pensamientos, como un verso encantado,\ny te diré un millón de veces lo afortunado que he sido,\nporque en ti descubrí la magia de lo sencillo y lo profundo\ny contigo he aprendido que el amor puede cambiar el mundo.", "Te amo en este universo,\nen los que existen\ny en los que aún no han nacido.\n\nTe amo en cada estrella, en cada cielo\ny en cada rincón del infinito.\nSi existieran mil vidas,\nen cada una buscaría encontrarte,\n\nporque no importa el tiempo, ni el destino,\nni cuántas veces cambie el universo,\nmi corazón volvería a reconocerte.\n\nTe amaría en otros mundos, con otros nombres,\nen distintas épocas y bajo diferentes cielos.\nNo importa dónde, ni cuándo, ni de qué manera,\nyo volvería a enamorarme de ti.", "El paisaje más hermoso\nlo vi en tus ojos,\nel calor más reconfortante\nvive en tu piel.\n\nLa calma más profunda\naparece cuando tomas mi mano,\nmi libro favorito\nes la historia de tu vida.\n\nLas puertas del cielo\nson tus labios\ny la llave para abrirlas\nestá en los míos.", "Tus manos, tan suaves\ncomo las alas de un ángel,\ntan cálidas que hasta\nel invierno más frío habría\nencontrado refugio en ellas.\n\nTus ojos, que brillan\ncomo dos estrellas, las\ncuales seguiré para\nencontrarme contigo.\n\nTu cabello, tan brillante\nque el viento encontraba\nen él un lugar para bailar.\n\nTus labios, tan dulces como el vino,\nque al rozar los míos parecían\nunir nuestros destinos.", "En ti habita la galaxia entera,\nen ti nace el sol, la luna y\ntodas las estrellas.\n\nNo hay constelación más hermosa\nque la que forman los lunares\nde tu delicado rostro.\n\nEn tus ojos se esconden un par\nde agujeros negros; desde que los vi\nno hay nada que me haga escapar de ellos.\n\nEstoy perdido en tan inmenso espacio,\nno habrá mejor final que flotar directo al sol,\nque me hace arder como lo haría\ntu incandescente corazón.", "De enero a diciembre,\nen todas las fases de la luna,\nte he pensado.\n\nCon cada estación del año\nme acuerdo más de ti,\n\ny es que el tiempo pasa\ny yo te sigo esperando,\ny es que el cielo llora\nal ver cuánto te extraño.", "Una noche sin luna conté tus lunares\ncomo quien cuenta estrellas en el cielo\ny descubrí que el universo cabía en tu espalda.\n\nLe puse nombre a cada uno, en secreto;\neste es el faro, este es el camino,\neste el que-me-salva, y los besé uno a uno\npara no perderme.\n\nDicen que los marineros se guían por el norte,\nyo tengo el mío bajo tu clavícula\ny desde ahí navego aunque no haya mar.\n\nCuando duermes, trazo líneas entre ellos con un dedo,\ndespacio, sin tocar del todo, y dibujo una figura\nque solo yo conozco.\nSi un astrónomo me preguntara, le diría que encontré\nun cielo mejor y que vive respirando junto a mi oído.\nNo quiero descubrir nada más,\n\nni tierras, ni tesoros, ni caminos.\nMe basta repasar mi mapa de memoria\ny cuando se apaguen las estrellas de allá arriba,\n\nyo seguiré mirando las tuyas,\nque son las únicas que me enseñaron a quedarme.", "Te diría que te amo con el corazón,\npero el corazón se cansa y se apaga,\nnecesita ayuda para seguir latiendo\ny mi amor no se apaga.\n\nTe diría que te amo con todo mi ser,\npero ¿acaso soy yo de este mundo?\nUna existencia absurda que sin querer\nla dedico entera a amarte a ti.\n\nTe diría que te amo con el alma,\nporque el alma dicen que perdura,\npero si nadie conoce bien el alma,\n¿cómo medir tanta ternura?\n\nBusco y busco y no encuentro palabra,\nninguna frase me alcanza,\ny si invento una palabra rara,\n¿no te parecería una tontería?\n\nBusco y busco y no encuentro,\npero mi amor sigue aquí;\nbusco y busco y no encuentro,\npero sé que te amo a ti.", "Si fueras una flor, serías aquella\nque nunca quisiera marchitar,\nla que cuidaría con ternura\ny elegiría entre miles de flores más,\n\nporque así como florecen\nlas ramas cuando llega la primavera,\nasí florece mi corazón cada que estás cerca.\n\nQuisiera regalarte todas las flores\ndel mundo, pero ninguna sería tan bonita\ncomo la que llevo dentro de mis pensamientos,\nesa que tiene tu nombre y que\nsolamente por ti florece.", "Puedes romper mis huesos y utilizarlos para\nconstruir tu hogar, beber de mi sangre hasta\nsaciar tu sed y arrancarme los ojos para\nconservarlos junto a los tuyos.\n\nTe entrego mi piel para que escondas\ntus secretos entre mis tatuajes,\nmis entrañas para que hagas de ellas tu refugio\ny mi corazón para que lo devore tu hambre.\n\nDeja que las mariposas nazcan de mi carne podrida,\nque aniden en mis costillas y se alimenten de lo que\nla muerte deje de mí,\n\ny cuando mi cuerpo se pudra bajo la tierra,\ndesentiérrame si me extrañas.\nQuiero que hasta mis huesos cubiertos de gusanos\nsigan siendo tuyos, porque ni la muerte,\nni la descomposición, ni el olvido\npodrán quitarte lo que alguna vez te entregué..."];
+const tagged={main:[],polvo:[]}, estrellas=[], anillos=[], leidasEst=new Set(), visitadas=new Set(), META_UNI=5; let cierreHecho=false;
 let galaxiaIniciada=false, fondo3=null, corazonGrupo=null, vuelo=null;
 const visibleEnUniverso=[];
 const minis=[];
@@ -808,7 +912,7 @@ function construirGalaxia(){
     }
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
     const p=new THREE.Points(g,new THREE.PointsMaterial({map:texto,vertexColors:true,size:tam,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
-    p.frustumCulled=false; galaxia.add(p);
+    p.frustumCulled=false; galaxia.add(p); if(opt.tag) tagged[opt.tag].push(p);
   };
   // estrellas grandes que guardan mensajes
   const texEstrella=lienzo(128,128,g=>{g.translate(64,64); const gr=g.createRadialGradient(0,0,0,0,0,62); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.18,'rgba(255,255,255,.65)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.fillRect(-64,-64,128,128);
@@ -822,7 +926,7 @@ function construirGalaxia(){
     for(let i=0;i<n;i++){
       const [hx,hy]=pc(Math.PI*2*(i+.5)/n), sp=new THREE.Sprite(aditivo(texEstrella,colEst[i%colEst.length],1));
       sp.position.set(hx*K,hy*K,0);
-      sp.userData={texto:textosEstrellas[i],base:15+(i%3)*3,ph:R(0,6),k:1}; sp.scale.set(15,15,1);
+      sp.userData={texto:textosEstrellas[i],num:i+1,base:15+(i%3)*3,ph:R(0,6),k:1}; sp.scale.set(15,15,1);
       plano.add(sp); estrellas.push(sp);
     }
     // estrella única en el centro: guarda la foto
@@ -966,15 +1070,20 @@ function construirGalaxia(){
   // se construye por partes para no congelar la pantalla mientras suenan las frases de Navidad
   const movil=innerWidth<700;
   const pasos=[
-    ()=>capa(250000,1.3,150), ()=>capa(250000,1.3,150), ()=>capa(250000,1.3,150), ()=>capa(250000,1.3,150),
+    ()=>capa(250000,1.3,150,{tag:'main'}), ()=>capa(250000,1.3,150,{tag:'main'}), ()=>capa(250000,1.3,150,{tag:'main'}), ()=>capa(250000,1.3,150,{tag:'main'}),
     ()=>capa(30000,3.4,150), ()=>capa(1100,9,150),
-    ()=>capa(movil?160000:400000,.55,200,{disp:1.7,gro:3.2,pastel:.35,op:.55}), // polvo de estrellas de "Te amo" diminutos
-    ()=>capa(movil?15000:40000,2.6,200,{disp:2.4,gro:4.5,pastel:.5,op:.2}), // neblina también de "Te amo"
+    ()=>capa(movil?160000:400000,.55,200,{disp:1.7,gro:3.2,pastel:.35,op:.55,tag:'polvo'}), // polvo de estrellas de "Te amo" diminutos
+    ()=>capa(movil?15000:40000,2.6,200,{disp:2.4,gro:4.5,pastel:.5,op:.2,tag:'polvo'}), // neblina también de "Te amo"
     ()=>bulbo(movil?60000:160000), crearDetalles, crearEstrellas, crearFondo, crearAgujero, crearPlaneta
   ];
   const nGal=movil?34:80; for(let m=0;m<nGal;m++) pasos.push(unaGalaxia);
   pasos.push(crearLejanas);
-  (function sig(){const p=pasos.shift(); if(!p) return; p(); setTimeout(sig,40);})();
+  (function sig(){
+    const p=pasos.shift(); if(!p) return; p();
+    // todo se va dibujando (tapado por la pantalla de Navidad) para subir los datos a la GPU antes del estallido
+    if(prewarm){galaxia.visible=true; if(fondo3) fondo3.visible=true; if(corazonGrupo) corazonGrupo.visible=true; for(const m of minis) m.visible=true;}
+    setTimeout(sig,40);
+  })();
 }
 window.__prepararUniverso=construirGalaxia;
 window.__mostrarUniverso=()=>{
@@ -984,15 +1093,25 @@ window.__mostrarUniverso=()=>{
   for(const m of minis) if(m.parent===scene) m.visible=true;
   if(corazonGrupo){corazonGrupo.visible=true; corazonGrupo.rotation.y=Math.atan2(cam.position.x,cam.position.z);}
   document.documentElement.style.background=document.body.style.background='radial-gradient(ellipse at 50% 55%,#2b1245 0,#13091f 45%,#04020a 100%)';
-  document.body.classList.add('universo');
+  document.body.classList.add('universo'); prewarm=false; progreso();
 };
-seguirBt.onclick=()=>{seguirBt.classList.remove('on'); seguirBt.style.pointerEvents='none'; construirGalaxia(); navidad();};
-let ultimoF=performance.now();
+seguirBt.onclick=()=>{
+  seguirBt.classList.remove('on'); seguirBt.style.pointerEvents='none';
+  prewarm=true; // el lirio ya no se ve: se libera la GPU para preparar el universo
+  lirioGrupo.visible=false; aura.visible=false; polvo.visible=false; luci.visible=false; for(const p of petalos) p.visible=false;
+  construirGalaxia(); navidad();
+};
+let ultimoF=performance.now(), fpsN=0, fpsT=performance.now(), nivelCal=0;
+function aplicarCalidad(){ // si el equipo va lento, se aligera lo menos importante sin que se note
+  if(nivelCal>=1){renderer.setPixelRatio(1); resize(); for(const p of tagged.polvo) p.visible=false;}
+  if(nivelCal>=2){tagged.main.slice(2).forEach(p=>p.visible=false); minis.forEach((m,i)=>{if(i%2) m.visible=false;});}
+}
 (function anima(){
   requestAnimationFrame(anima);
   const t=(performance.now()-t0)/1000;
   uni.t.value=t; flotar(t);
   const ahora=performance.now(), dt=Math.min(.05,(ahora-ultimoF)/1000); ultimoF=ahora;
+  fpsN++; if(ahora-fpsT>2500){const fps=fpsN*1000/(ahora-fpsT); fpsN=0; fpsT=ahora; if(modo3&&fps<24&&nivelCal<2){nivelCal++; aplicarCalidad();}}
   if(!modo3){
     if(flores.length===0 && !document.body.classList.contains('fon')){
       if(!finalDesde) finalDesde=performance.now();
@@ -1029,6 +1148,8 @@ let ultimoF=performance.now();
     if(vuelo){ vuelo.t=Math.min(1,vuelo.t+dt/(vuelo.dur||2.4)); const e=vuelo.t*vuelo.t*(3-2*vuelo.t); mira.lerpVectors(vuelo.a,vuelo.b,e); dist=vuelo.d0+(vuelo.d1-vuelo.d0)*e; if(vuelo.ph1!==undefined) ph=vuelo.ph0+(vuelo.ph1-vuelo.ph0)*e; if(vuelo.t>=1) vuelo=null; }
     const r=dist*Math.sin(ph);
     cam.position.set(mira.x+r*Math.sin(th), mira.y+dist*Math.cos(ph), mira.z+r*Math.cos(th));
+  }else if(prewarm&&!modo3){
+    cam.position.set(0,320,950); mira.set(0,0,0); // lejos: se sube todo a la GPU sin coste de pintado
   }else if(modo3){
     const tt=(performance.now()-t3)/1000, a=tt*.07, d=250-Math.min(70,tt*3.5);
     cam.position.set(Math.sin(a)*d, 170+50*Math.sin(tt*.18+1.2), Math.cos(a)*d); mira.set(0,0,0);
