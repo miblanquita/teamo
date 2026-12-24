@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El lenguaje del amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2a0b22 0,#0d040f 50%,#030105 100%);color:#fff;font-family:system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+div,button{position:fixed}
+#hud{top:18px;left:18px;font-size:12px;color:#b98;pointer-events:none}
+#hud b{display:block;font-size:30px;color:#fff;margin-bottom:8px}
+#cita{top:64px;left:6%;width:88%;color:#ffe3ee;text-shadow:0 0 12px #ff4f94,0 0 4px #000;text-align:center;font:italic 17px/1.4 Georgia,serif;opacity:0;transition:opacity 2s;pointer-events:none}
+button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;border-radius:20px;padding:8px 14px}
+#ver{bottom:64px;width:100%;text-align:center;font:26px Georgia,serif;color:#ffd3e2;pointer-events:none}
+#ver small{font:12px system-ui;color:#8fd8b4}
+#pausa{left:14px;right:auto}
+#son{top:14px;bottom:auto}
+#lista{top:94px;right:14px;bottom:auto}
+#panel{top:168px;right:12px;width:min(78vw,270px);box-sizing:border-box;padding:10px;background:rgba(32,10,16,.92);border:1px solid #c9647e88;border-radius:18px;box-shadow:0 0 26px #c9647e44;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .35s;z-index:6}
+#panel.on{opacity:1;transform:none;pointer-events:auto}
+#panel h4{margin:2px 6px 6px;font:600 22px 'Dancing Script',cursive;color:#f3b8c4}
+#panel button{position:static;display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 8px;color:#fff1e6;font:500 21px 'Dancing Script',Georgia,cursive}
+#panel button.sona{background:#c9647e33;color:#ffd9de}
+#panel button.falta{opacity:.4}
+#panel small{display:block;margin:6px 6px 2px;font:12px system-ui;color:#c9a0a8}
+#frase{bottom:150px;left:50%;z-index:5;width:min(80%,360px);box-sizing:border-box;padding:18px 22px;transform:translateX(-50%) scale(.9);background:rgba(30,8,24,.85);border:1px solid #ff8fb8;border-radius:18px;text-align:center;font:italic 20px/1.4 Georgia,serif;color:#ffe3ee;box-shadow:0 0 30px #ff4f9455;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+#frase.on{pointer-events:auto;opacity:1;transform:translateX(-50%) scale(1)}
+body.fon #cita{opacity:0!important}
+#pista{top:12px;width:68%;left:16%;text-align:center;pointer-events:none;transition:opacity 1s}
+#intro{top:0;left:0;width:100%;height:100%;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 18% 28%,#5a1a2699 0,transparent 42%),radial-gradient(circle at 82% 72%,#4a2418aa 0,transparent 45%),radial-gradient(circle at 50% 50%,#2a0e14 0,#16070b 60%,#070304 100%);background-size:140% 140%,140% 140%,100% 100%;animation:aurora 14s ease-in-out infinite alternate;transition:opacity 1.8s}
+@keyframes aurora{from{background-position:0% 0%,100% 100%,0 0}to{background-position:100% 100%,0% 0%,0 0}}
+#intro.fuera{opacity:0;pointer-events:none}
+#forma{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#intro.formando>*:not(canvas){opacity:0!important;pointer-events:none;transition:opacity .8s}
+#fondo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#trazo{position:absolute;z-index:-1;left:50%;top:48%;width:min(88vw,520px);transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 0 6px #e0708a99) drop-shadow(0 0 18px #e0708a55);opacity:.6;pointer-events:none}
+#trazoPath{stroke-dasharray:1;stroke-dashoffset:1;animation:dibuja 6s ease-in-out .4s forwards,late 1.6s ease-in-out 6.4s infinite;transform-origin:50% 50%;transform-box:fill-box}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#titulo,#tit2{position:static;font:600 clamp(56px,16vw,92px)/1 'Dancing Script',Georgia,cursive;margin-bottom:10px;background:linear-gradient(100deg,#f3b8c4 20%,#fff4e6 45%,#e8a9a0 60%,#f3b8c4 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #d9778e88);animation:brilla 4s linear infinite,sube 2s ease-out both}
+@keyframes brilla{to{background-position:-250% 0}}
+@keyframes sube{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.pal{display:inline-block;white-space:nowrap}
+.letra{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(7px);animation:letra .9s ease-out forwards}
+@keyframes letra{to{opacity:1;transform:none;filter:none}}
+#linea,#linea2{position:static;min-height:120px;width:86%;max-width:560px;text-align:center;font:600 33px/1.35 'Dancing Script',Georgia,serif;color:#fff1e6;text-shadow:0 0 16px #c9647e88;opacity:0;transition:opacity 1.1s}
+#linea.on,#linea2.on{opacity:1}
+#puntos{position:static;display:flex;gap:10px;margin-top:14px;color:#a8697a;font-size:15px}
+#puntos span{transition:color .6s,transform .6s}
+#puntos span.on{color:#f0a3b4;transform:scale(1.3);text-shadow:0 0 10px #e0708a}
+.cor{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;color:#ffd3e2;font:12px 'Dancing Script',cursive;text-shadow:0 0 6px #000}
+.cor i{width:56px;height:51px;display:grid;place-items:center;padding-bottom:5px;box-sizing:border-box;font-style:normal;font-size:19px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7aae'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px #ff4f94);transition:transform .2s}
+.cor:active i{transform:scale(.88)}
+.cor small{font-size:15px}
+#entrar{position:static;margin-top:26px;opacity:0;pointer-events:none;transition:opacity 1.4s;width:138px;height:126px;border:0;padding:0 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4a7b8'/%3E%3Cstop offset='1' stop-color='%23a93b5a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:600 25px 'Dancing Script',cursive;text-shadow:0 0 8px #5a1226;filter:drop-shadow(0 0 16px #e0708a99);animation:lat 1.6s infinite}
+#entrar.on{opacity:1;pointer-events:auto}
+#pista{font:500 22px/1.2 'Dancing Script',Georgia,cursive;color:#ffc4dc;text-shadow:0 0 12px #ff4f94;animation:suave 3s ease-in-out infinite}
+@keyframes suave{0%,100%{opacity:.75}50%{opacity:1}}
+#navidad{top:0;left:0;width:100%;height:100%;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 25%,#6a1a22aa 0,transparent 45%),radial-gradient(circle at 80% 75%,#173d2ccc 0,transparent 50%),radial-gradient(circle at 50% 50%,#2a0e12 0,#150709 60%,#060304 100%);opacity:0;pointer-events:none;transition:opacity 1.6s}
+#navidad.on{opacity:1;pointer-events:auto}
+#nieve,#forma2{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#navidad.formando2>*:not(canvas){opacity:0!important;transition:opacity .8s}
+#tit2{position:static;font-size:clamp(46px,13vw,76px)}
+#seguir{bottom:130px;left:50%;margin-left:-69px;width:138px;height:126px;border:0;padding:0 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4a7b8'/%3E%3Cstop offset='1' stop-color='%23a93b5a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:600 24px 'Dancing Script',cursive;text-shadow:0 0 8px #5a1226;filter:drop-shadow(0 0 16px #e0708a99);opacity:0;pointer-events:none;transition:opacity 1.4s;animation:lat 1.6s infinite;z-index:7}
+#seguir.on{opacity:1;pointer-events:auto}
+#amor3{left:0;width:100%;bottom:12%;text-align:center;font:600 clamp(26px,7vw,40px)/1.3 'Dancing Script',Georgia,cursive;color:#fff1e6;text-shadow:0 0 16px #e0708a,0 0 4px #000;opacity:0;pointer-events:none;transition:opacity 3s 4s}
+#amor3 small{display:block;margin-top:6px;font:14px system-ui;color:#f0c9cf;letter-spacing:.04em}
+body.universo #amor3{opacity:1}
+body.universo #hud,body.universo #pista,body.universo #ver,body.universo #cita,body.universo #seguir,body.universo #rep,body.universo #pausa,body.universo #frase{display:none!important}
+</style>
+</head>
+<body>
+<div id="navidad"><canvas id="nieve"></canvas><canvas id="forma2"></canvas><div id="tit2"></div><div id="linea2"></div></div>
+<div id="intro"><canvas id="fondo"></canvas><canvas id="forma"></canvas><svg id="trazo" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d3b0"/><stop offset="1" stop-color="#e0708a"/></linearGradient></defs><path id="trazoPath" d="M50 84C-18 38 14 -6 50 24 86 -6 118 38 50 84z" fill="none" stroke="url(#gt)" stroke-width="1.4" stroke-linecap="round" pathLength="1"/></svg><div id="titulo">Para ti</div><div id="linea"></div><div id="puntos"></div><button id="entrar" class="gran">Entrar</button></div>
+<div id="hud"><b id="n">0</b>veces te amo</div>
+<div id="ver"><strong></strong><br><small></small></div>
+<div id="frase"></div>
+<div id="pista">♡ Cada flor guarda algo que quiero decirte. Tócalas ♡</div>
+<div id="cita">Te amo 3 millones, preciosa.<br>No tenemos caminos separados porque tú eres mi camino<br>y siempre vas a ser mi camino. ♥</div>
+<button id="pausa" class="cor"><i>❚❚</i><small>Detener</small></button>
+<button id="seguir">Continuar</button>
+<div id="amor3">Te amo en todos los colores del universo ♥<small>Gira, acércate y lee cada “Te amo”</small></div>
+<audio id="mus" src="cancion.mp3.mp3" preload="auto"></audio>
+<button id="son" class="cor"><i>♪</i><small>Música</small></button>
+<button id="lista" class="cor"><i>♫</i><small>Canciones</small></button>
+<div id="panel"></div>
+<button id="rep" class="cor"><i>↻</i><small>Repetir</small></button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Introducción: frases que aparecen una a una antes de mostrar la flor
+const guion=['Hay historias que no terminan, solo se quedan esperando.','Quise decirte algo, pero las palabras no me alcanzaron.','Así que escribí “te amo” en más de cien idiomas…','…y las convertí en una flor.','Dentro de ella hay flores que guardan lo que siento.','Tómate tu tiempo. Esto es solo para ti.'];
+const introEl=document.getElementById('intro'), lineaEl=document.getElementById('linea'), entrarBt=document.getElementById('entrar');
+let paso=0, enIntro=true;
+const puntos=document.getElementById('puntos');
+guion.forEach(()=>{const p=document.createElement('span'); p.textContent='♥'; puntos.appendChild(p);});
+// fondo de corazones que suben
+const cf=document.getElementById('fondo'), cc=cf.getContext('2d');
+const ajusta=()=>{cf.width=innerWidth; cf.height=innerHeight;}; ajusta(); addEventListener('resize',ajusta);
+const lluvia=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*15,v:.012+Math.random()*.045,f:Math.random()*6,h:(335+Math.random()*40)%360,a:.25+Math.random()*.5}));
+function pintaCorazon(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.9);c.bezierCurveTo(x+s*1.5,y-s*.1,x+s*.9,y-s*1.1,x,y-s*.4);c.bezierCurveTo(x-s*.9,y-s*1.1,x-s*1.5,y-s*.1,x,y+s*.9);c.fill();}
+const brillitos=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),f:Math.random()*6,s:1.5+Math.random()*3.5}));
+let antes=performance.now();
+(function lluviaLoop(now){
+  if(!introEl.isConnected) return;
+  requestAnimationFrame(lluviaLoop);
+  const dt=Math.min(.05,(now-antes)/1000||0); antes=now; const T=now/1000;
+  cc.clearRect(0,0,cf.width,cf.height);
+  for(const b of brillitos){
+    const a=Math.max(0,Math.sin(T*1.8+b.f)); if(a<.05) continue;
+    cc.shadowBlur=0; cc.strokeStyle='rgba(255,240,215,'+a*.85+')'; cc.lineWidth=1;
+    const bx=b.x*cf.width, by=b.y*cf.height, r=b.s*(1+a);
+    cc.beginPath(); cc.moveTo(bx-r,by); cc.lineTo(bx+r,by); cc.moveTo(bx,by-r); cc.lineTo(bx,by+r); cc.stroke();
+  }
+  for(const q of lluvia){
+    q.y-=q.v*dt*6; if(q.y<-.06){q.y=1.06;q.x=Math.random();}
+    const px=(q.x+Math.sin(T*.6+q.f)*.012)*cf.width, py=q.y*cf.height;
+    const col='hsla('+q.h+',68%,76%,'+(q.a*(.65+.35*Math.sin(T*2+q.f)))+')';
+    cc.fillStyle=col; cc.shadowColor=col; cc.shadowBlur=14; pintaCorazon(cc,px,py,q.s);
+  }
+})(antes);
+function mostrar(){
+  let n=0;
+  if(!enIntro) return;
+  if(paso>=guion.length){entrarBt.classList.add('on');return;}
+  lineaEl.innerHTML=guion[paso].split(' ').map(w=>'<span class="pal">'+[...w].map(ch=>'<span class="letra" style="animation-delay:'+((n++)*.05)+'s">'+ch+'</span>').join('')+'</span>').join(' '); lineaEl.classList.add('on'); puntos.children[paso].classList.add('on'); paso++;
+  setTimeout(()=>{lineaEl.classList.remove('on'); setTimeout(mostrar,1000);},4400);
+}
+setTimeout(mostrar,700);
+function empezar(){
+  if(!enIntro) return; enIntro=false;
+  document.getElementById('mus').play().catch(()=>{});
+  introEl.classList.add('formando');
+  formacion(document.getElementById('forma'),()=>{introEl.classList.add('fuera'); if(window.__entrar) window.__entrar(); setTimeout(()=>introEl.remove(),2200);});
+}
+// Efecto de túnel de corazones: anillos que brotan del centro y, al final, una dispersión brutal que da paso a la escena
+function formacion(cv,alEstallar){
+  const g=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const W=cv.width, H=cv.height, cx=W/2, cy=H*.47, esc=Math.min(W,H)*.36, grande=Math.max(W,H);
+  const sp=['#d9577a','#ee93a8','#f8cdd0','#fff4e6'].map(c=>{
+    const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d');
+    q.translate(24,24); q.shadowColor=c; q.shadowBlur=7; q.fillStyle=c; q.beginPath(); q.moveTo(0,10);
+    q.bezierCurveTo(16,-1,10,-14,0,-6); q.bezierCurveTo(-10,-14,-16,-1,0,10); q.fill(); return o;
+  });
+  const corazon=th=>[Math.pow(Math.sin(th),3)*16/17, -(13*Math.cos(th)-5*Math.cos(2*th)-2*Math.cos(3*th)-Math.cos(4*th))/17-.147];
+  const gauss=()=>Math.random()+Math.random()+Math.random()-1.5;
+  const N=innerWidth<700?2300:3600, K=7, TF=7.6, pts=[];
+  for(let i=0;i<N;i++){
+    const anillo=Math.random()<.68, th=Math.random()*6.283, [hx,hy]=corazon(th);
+    pts.push({anillo, hx, hy, ph:anillo?(Math.floor(Math.random()*K)+Math.random()*.05)/K:Math.random(), v:anillo?.115:.05+Math.random()*.09,
+      jx:gauss(), jy:gauss(), sx:Math.random()*W, sy:Math.random()*H, ta:Math.random()*1.4, tm:Math.random()*.9,
+      sz:anillo?3.2+Math.random()*3.2:2.2+Math.random()*3.4, tono:Math.random()<.55?0:1, sw:(Math.random()-.5)*150, rnd:Math.random(), ph2:Math.random()*6.283});
+  }
+  const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, lim=x=>Math.max(0,Math.min(1,x));
+  const t0f=performance.now(); let lanzado=false;
+  (function cuadro(now){
+    if(!cv.isConnected||cv.dataset.fin) return;
+    requestAnimationFrame(cuadro);
+    const T=(now-t0f)/1000, tf=T-TF;
+    // sacudida al estallar
+    const sh=tf>0&&tf<.6?(1-tf/.6)*14:0;
+    g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H);
+    g.setTransform(1,0,0,1,(Math.random()-.5)*sh,(Math.random()-.5)*sh);
+    g.globalCompositeOperation='lighter';
+    const latido=Math.pow(Math.max(0,Math.sin(T*4.4)),10)+.55*Math.pow(Math.max(0,Math.sin(T*4.4-1)),10);
+    // resplandor en forma de aro (el centro queda oscuro como en el túnel)
+    let brillo=lim((T-1.5)/2)*(.42+.2*latido)+lim((T-(TF-.8))/.8)*.55;
+    if(tf>0) brillo*=1-lim(tf/1.2);
+    if(brillo>0){const r=esc*1.7, gr=g.createRadialGradient(cx,cy,0,cx,cy,r);
+      gr.addColorStop(0,'rgba(222,110,135,0)'); gr.addColorStop(.38,'rgba(222,110,135,'+brillo*.45+')'); gr.addColorStop(1,'rgba(222,110,135,0)');
+      g.fillStyle=gr; g.fillRect(-20,-20,W+40,H+40);}
+    for(const p of pts){
+      const aparece=lim((T-p.ta)/.5);
+      // escala del anillo: crece desde el centro y se renueva sin parar
+      const ciclo=(p.ph+T*p.v)%1, s=.1+ciclo*(p.anillo?1.25:2.4);
+      const ancho=esc*s, jit=p.anillo?.012:.13;
+      let x=cx+p.hx*ancho+p.jx*ancho*jit*1.6, y=cy+p.hy*ancho+p.jy*ancho*jit*1.6;
+      // al comienzo los corazones viajan desde puntos dispersos hasta su anillo
+      const e=ease(lim((T-.8-p.tm)/2.4));
+      if(e<1){
+        const dx=x-p.sx, dy=y-p.sy, L=Math.hypot(dx,dy)||1, c=p.sw*Math.sin(Math.PI*e);
+        x=p.sx+dx*e+(-dy/L)*c+(e<=0?Math.sin(T*.8+p.ph2)*9:0); y=p.sy+dy*e+(dx/L)*c+(e<=0?Math.cos(T*.7+p.ph2)*9:0);
+      }
+      let alfa=aparece*(p.anillo?1:.65);
+      if(e>=1){ alfa*=lim((s-.1)/.1)*(1-lim((s-(p.anillo?1.1:2.1))/(p.anillo?.25:.3))); }
+      else alfa*=.7;
+      let size=p.sz*(.6+.5*s);
+      // dispersión brutal
+      if(tf>0){
+        const q=lim(tf/1.7), eo=1-Math.pow(1-q,3), ang=Math.atan2(y-cy,x-cx)+p.sw*.004*eo, dist=eo*grande*(.55+p.rnd*1.5);
+        x+=Math.cos(ang)*dist; y+=Math.sin(ang)*dist;
+        size*=1+eo*2.6; alfa*=1-lim((tf-.6)/1.6);
+        if(e<1) alfa=Math.max(alfa,aparece*.5*(1-lim((tf-.6)/1.6)));
+      }
+      g.globalAlpha=lim(alfa);
+      const t3=s<.28?3:s<.55?2:p.tono, d=size*2;
+      if(g.globalAlpha>.01) g.drawImage(sp[t3],x-d/2,y-d/2,d,d);
+    }
+    g.globalAlpha=1;
+    if(tf>0){
+      const q=lim(tf/1.5), fl=Math.exp(-tf*4.5);
+      if(fl>.02){g.fillStyle='rgba(255,236,214,'+Math.min(.85,fl)+')'; g.fillRect(-20,-20,W+40,H+40);}
+      g.strokeStyle='rgba(246,190,170,'+(1-q)*.9+')'; g.lineWidth=2+8*(1-q); g.shadowColor='#e0708a'; g.shadowBlur=22;
+      g.beginPath(); g.arc(cx,cy,(1-Math.pow(1-q,3))*grande*.95,0,6.283); g.stroke(); g.shadowBlur=0;
+    }
+    if(tf>.3 && !lanzado){lanzado=true; alEstallar();}
+    if(tf>4.5){cv.dataset.fin='1'; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H);}
+  })(performance.now());
+}
+entrarBt.onclick=empezar;
+
+// ===== Tercera parte: frases de Navidad, corazón mágico y universo de "Te amo" =====
+const navEl=document.getElementById('navidad'), lin2=document.getElementById('linea2'), tit2=document.getElementById('tit2');
+const frasesNavidad=[
+  'Esta noche el mundo brilla distinto, y es porque tú existes.',
+  'Mi mayor regalo de Navidad siempre serás tú.',
+  'Cada lucecita de esta Navidad me recuerda el brillo de tus ojitos.',
+  'Si pudiera pedir un deseo bajo las estrellas, sería abrazarte muy fuerte esta noche.',
+  'Sabes que si tu me llamas....Te llego volando....',
+  'Mi 24 de diciembre sigue teniendo tu nombre.',
+  'Hoy y en cada Navidad, mi corazón te elige.',
+  'Y ahora, mira lo que mi corazón guardó para ti…'
+];
+const letrasHTML=(txt,pasoSeg)=>{let n=0; return txt.split(' ').map(w=>'<span class="pal">'+[...w].map(ch=>'<span class="letra" style="animation-delay:'+((n++)*pasoSeg)+'s">'+ch+'</span>').join('')+'</span>').join(' ');};
+function nieveLoop(){
+  const cv=document.getElementById('nieve'), c=cv.getContext('2d');
+  const ajust=()=>{cv.width=innerWidth; cv.height=innerHeight;}; ajust();
+  const copos=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,v:.02+Math.random()*.05,f:Math.random()*6}));
+  const luces=Array.from({length:22},()=>({x:Math.random(),y:Math.random(),r:18+Math.random()*40,f:Math.random()*6}));
+  let antes=performance.now();
+  (function bucle(now){
+    if(!navEl.classList.contains('on')) return;
+    requestAnimationFrame(bucle);
+    const dt=Math.min(.05,(now-antes)/1000||0); antes=now; const T=now/1000, W=cv.width, H=cv.height;
+    c.clearRect(0,0,W,H); c.globalCompositeOperation='lighter';
+    for(const l of luces){ // luces doradas desenfocadas
+      const a=.1+.08*Math.sin(T*1.2+l.f), g=c.createRadialGradient(l.x*W,l.y*H,0,l.x*W,l.y*H,l.r);
+      g.addColorStop(0,'rgba(255,214,140,'+a+')'); g.addColorStop(1,'rgba(255,214,140,0)'); c.fillStyle=g; c.fillRect(l.x*W-l.r,l.y*H-l.r,l.r*2,l.r*2);
+    }
+    c.fillStyle='#fff';
+    for(const p of copos){
+      p.y+=p.v*dt*8; if(p.y>1.02){p.y=-.02; p.x=Math.random();}
+      c.globalAlpha=.55+.35*Math.sin(T+p.f); c.beginPath(); c.arc((p.x+Math.sin(T*.5+p.f)*.015)*W,p.y*H,p.r,0,6.283); c.fill();
+    }
+    // guirnalda de luces en la parte de arriba
+    c.globalAlpha=1; const N=Math.max(12,Math.round(W/38));
+    for(let i=0;i<=N;i++){
+      const x=i*W/N, y=16+16*Math.sin(i*Math.PI/3.2), col=['255,120,120','255,214,140','150,220,170','255,255,255'][i%4], a=.35+.65*Math.max(0,Math.sin(T*2.2+i*1.3));
+      const g=c.createRadialGradient(x,y,0,x,y,16); g.addColorStop(0,'rgba('+col+','+a+')'); g.addColorStop(1,'rgba('+col+',0)'); c.fillStyle=g; c.fillRect(x-16,y-16,32,32);
+    }
+    c.globalCompositeOperation='source-over'; c.globalAlpha=1;
+  })(antes);
+}
+function navidad(){
+  navEl.classList.remove('formando2'); navEl.classList.add('on');
+  tit2.textContent='Feliz Navidad'; lin2.textContent='';
+  nieveLoop();
+  let k=0;
+  function sig(){
+    if(k>=frasesNavidad.length){setTimeout(corazonMagico,700); return;}
+    lin2.innerHTML=letrasHTML(frasesNavidad[k++],.05); lin2.classList.add('on');
+    setTimeout(()=>{lin2.classList.remove('on'); setTimeout(sig,1000);},4400);
+  }
+  setTimeout(sig,2200);
+}
+function corazonMagico(){
+  navEl.classList.add('formando2');
+  const cv=document.getElementById('forma2'); cv.dataset.fin=''; delete cv.dataset.fin; cv.getContext('2d').setTransform(1,0,0,1,0,0);
+  formacion(cv,()=>{ if(window.__mostrarUniverso) window.__mostrarUniverso(); navEl.classList.remove('on'); });
+}
+
+function iniciar(){
+const frases = ['Te amo'];
+const pares = [["Inglés", "I love you"], ["Español", "Te amo"], ["Francés", "Je t’aime"], ["Alemán", "Ich liebe dich"], ["Italiano", "Ti amo"], ["Portugués", "Eu te amo"], ["Catalán", "T’estimo"], ["Euskera", "Maite zaitut"], ["Gallego", "Quérote"], ["Neerlandés", "Ik hou van jou"], ["Danés", "Jeg elsker dig"], ["Noruego", "Jeg elsker deg"], ["Sueco", "Jag älskar dig"], ["Islandés", "Ég elska þig"], ["Feroés", "Eg elski teg"], ["Finés", "Minä rakastan sinua"], ["Estonio", "Ma armastan sind"], ["Letón", "Es tevi mīlu"], ["Lituano", "Aš tave myliu"], ["Polaco", "Kocham cię"], ["Checo", "Miluji tě"], ["Eslovaco", "Ľúbim ťa"], ["Húngaro", "Szeretlek"], ["Rumano", "Te iubesc"], ["Croata", "Volim te"], ["Esloveno", "Ljubim te"], ["Serbio", "Волим те"], ["Búlgaro", "Обичам те"], ["Macedonio", "Те сакам"], ["Ruso", "Я тебя люблю"], ["Ucraniano", "Я тебе кохаю"], ["Bielorruso", "Я цябе кахаю"], ["Griego", "Σ’ αγαπώ"], ["Albanés", "Të dua"], ["Turco", "Seni seviyorum"], ["Azerí", "Səni sevirəm"], ["Uzbeko", "Men seni sevaman"], ["Turcomano", "Men seni söýýärin"], ["Kazajo", "Мен сені жақсы көремін"], ["Kirguís", "Мен сени сүйөм"], ["Tártaro", "Мин сине яратам"], ["Mongol", "Би чамд хайртай"], ["Armenio", "Ես սիրում եմ քեզ"], ["Georgiano", "მე შენ მიყვარხარ"], ["Hebreo", "אני אוהב אותך"], ["Yidis", "איך האָב דיך ליב"], ["Árabe", "أحبك"], ["Persa", "دوستت دارم"], ["Urdu", "میں تم سے پیار کرتا ہوں"], ["Pastún", "زه تا سره مینه لرم"], ["Kurdo", "Ez ji te hez dikim"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Maratí", "माझं तुझ्यावर प्रेम आहे"], ["Nepalí", "म तिमीलाई माया गर्छु"], ["Bengalí", "আমি তোমাকে ভালোবাসি"], ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Guyaratí", "હું તને પ્રેમ કરું છું"], ["Tamil", "நான் உன்னை காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Cingalés", "මම ඔයාට ආදරෙයි"], ["Tailandés", "ฉันรักคุณ"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Jemer", "ខ្ញុំស្រលាញ់អ្នក"], ["Birmano", "မင်းကိုချစ်တယ်"], ["Vietnamita", "Anh yêu em"], ["Indonesio", "Aku cinta kamu"], ["Malayo", "Saya cintakan awak"], ["Tagalo", "Mahal kita"], ["Cebuano", "Gihigugma tika"], ["Javanés", "Aku tresna karo kowe"], ["Sundanés", "Abdi bogoh ka anjeun"], ["Mandarín", "我爱你"], ["Cantonés", "我愛你"], ["Japonés", "愛してる"], ["Coreano", "사랑해"], ["Suajili", "Nakupenda"], ["Zulú", "Ngiyakuthanda"], ["Xhosa", "Ndiyakuthanda"], ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"], ["Hausa", "Ina son ki"], ["Igbo", "Ahụrụ m gị n’anya"], ["Amhárico", "እወድሃለሁ"], ["Somalí", "Waan ku jeclahay"], ["Afrikáans", "Ek is lief vir jou"], ["Shona", "Ndinokuda"], ["Setsuana", "Ke a go rata"], ["Sesoto", "Ke a u rata"], ["Lingala", "Nalingi yo"], ["Kinyarwanda", "Ndagukunda"], ["Malgache", "Tiako ianao"], ["Chichewa", "Ndimakukonda"], ["Esperanto", "Mi amas vin"], ["Latín", "Ego te amo"], ["Galés", "Rwy’n dy garu di"], ["Irlandés", "Is breá liom thú"], ["Gaélico escocés", "Tha gaol agam ort"], ["Bretón", "Da garout a ran"], ["Maltés", "Inħobbok"], ["Luxemburgués", "Ech hunn dech gär"], ["Frisón", "Ik hâld fan dy"], ["Corso", "Ti tengu caru"], ["Hawaiano", "Aloha au iā ‘oe"], ["Samoano", "Ou te alofa ia te oe"], ["Tongano", "‘Oku ou ‘ofa atu"], ["Maorí", "Kei te aroha au i a koe"], ["Fiyiano", "Au domoni iko"], ["Criollo haitiano", "Mwen renmen ou"], ["Guaraní", "Rohayhu"], ["Quechua", "Kuyayki"], ["Aimara", "Munsmawa"], ["Náhuatl", "Ni mits tlasojtla"]];
+
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(45,1,.05,1500);
+function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize); resize();
+
+// Atlas: cada frase se dibuja una vez y se reutiliza
+const atlas=document.createElement('canvas'); atlas.width=atlas.height=2048;
+const g=atlas.getContext('2d'); g.font='44px Georgia, serif'; g.fillStyle='#fff'; g.textBaseline='middle';
+const slots=frases.map((t,i)=>{
+  const x=(i%4)*512, y=Math.floor(i/4)*64, w=Math.min(g.measureText(t).width+8,512);
+  g.fillText(t,x+4,y+32,504);
+  return {u0:x/2048,u1:(x+w)/2048,v0:1-(y+64)/2048,v1:1-y/2048,asp:w/64};
+});
+
+const V=(x,y,z)=>new THREE.Vector3(x,y,z), R=(a,b)=>a+Math.random()*(b-a);
+const nuevo=()=>({position:[],start:[],off:[],uv:[],color:[],delay:[],petalo:[]});
+const txt=nuevo(), base=nuevo();
+const luz=new THREE.Color('#fff0f5'), vino=new THREE.Color('#e0327e'), bosque=new THREE.Color('#2fae7c');
+const garganta=new THREE.Color('#e4f59a'), peca=new THREE.Color('#99004d');
+const hondo=c=>c.b<.3?c:(c.r>c.g?vino:bosque);
+function vert(g,p,s,o,u,v,c,d,a){
+  g.position.push(p.x,p.y,p.z); g.start.push(s.x,s.y,s.z); g.off.push(o.x,o.y,o.z);
+  g.uv.push(u,v); g.color.push(c.r,c.g,c.b); g.delay.push(d); g.petalo.push(a);
+}
+let total=0;
+// Superficie: fondo suave para marcar la forma + frases encima
+function hoja(n,f,h,color,d0,a){
+  // Las frases se colocan en filas ordenadas, una junto a otra, para poder leerse
+  const asp=slots[0].asp, u0=.012, u1=.985, M=48, tab=[u0], ac=[0];
+  const ancho=u=>{let w=0,p=f(u,-.96); for(let k=1;k<=24;k++){const q=f(u,-.96+1.92*k/24); w+=q.distanceTo(p); p=q;} return w;};
+  let prev=f(u0,0), area=0, wprev=ancho(u0);
+  for(let i=1;i<=M;i++){
+    const u=u0+(u1-u0)*i/M, q=f(u,0), w=ancho(u), dl=q.distanceTo(prev);
+    ac.push(ac[i-1]+dl); tab.push(u); area+=dl*(w+wprev)/2; prev=q; wprev=w;
+  }
+  const L=ac[M], hh=Math.min(Math.sqrt(area/(n*asp))*.97, h*1.5);
+  const filas=Math.max(1,Math.round(L/hh)), us=[], ws=[];
+  for(let r=0;r<filas;r++){
+    const sObj=(r+.5)*L/filas; let k=1; while(k<M && ac[k]<sObj) k++;
+    const m=(sObj-ac[k-1])/Math.max(1e-9,ac[k]-ac[k-1]), u=tab[k-1]+(tab[k]-tab[k-1])*m;
+    us.push(u); ws.push(ancho(u));
+  }
+  const sw=ws.reduce((x,y)=>x+y,0), cuenta=ws.map(w=>n*w/sw), kf=cuenta.map(Math.floor);
+  let falta=n-kf.reduce((x,y)=>x+y,0);
+  cuenta.map((c,i)=>[c-Math.floor(c),i]).sort((x,y)=>y[0]-x[0]).slice(0,falta).forEach(([,i])=>kf[i]++);
+  for(let r=0;r<filas;r++){
+    const u=us[r], kr=kf[r]; if(!kr) continue;
+    const wr=ws[r]/.96*.96, anc=Math.min(wr/kr*.98, hh*asp*1.4), alt=anc/asp;
+    for(let jj=0;jj<kr;jj++){
+      const v=-.96+1.92*(jj+.5)/kr, p=f(u,v);
+      const T=f(u,v+.01).sub(p).normalize(), N=f(u+.01,v).sub(p);
+      const B=N.addScaledVector(T,-N.dot(T)).normalize();
+      let fuera=T.clone().cross(B).normalize(); if(fuera.x*p.x+fuera.z*p.z<0) fuera.negate();
+      const capa=Math.random(); p.addScaledVector(fuera,.006+capa*.006);
+      T.multiplyScalar(anc/2); B.multiplyScalar(alt/2);
+      const st=V(R(-7,7),R(-4,8),R(-5,5)), c=color.clone().lerp(hondo(color),Math.pow(1-u,1.6)*.7)
+        .lerp(luz,Math.max(0,u-.6)*.9*(color.b<.3?0:1)+Math.pow(Math.abs(v),6)*.45*(color.b<.3?0:1)).multiplyScalar(.92+capa*.23), d=d0+u*2+R(0,1);
+      if(a<50 && color.r>color.g && color.b>.3){
+        const av=Math.abs(v);
+        if(u<.4) c.lerp(garganta,(1-u/.4)*.8);
+        if(av<.07 && u<.8) c.lerp(luz,.75);
+        else if(u>.22 && u<.62 && av<.6 && Math.random()<.09) c.copy(peca);
+      }
+      for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){
+        const o=T.clone().multiplyScalar(i).addScaledVector(B,j);
+        vert(txt,p,st,o,i<0?slots[0].u0:slots[0].u1,j<0?slots[0].v0:slots[0].v1,c,d,a);
+      }
+      total++;
+    }
+  }
+}
+// Lirio: 6 pétalos largos en punta que se curvan hacia afuera
+for(let i=0;i<6;i++){
+  const fuera=i<3, a=(fuera?i*2:i*2-5)*Math.PI/3;
+  hoja(11500,(u,v)=>{
+    const s=v*(fuera?.55:.75)*Math.pow(Math.sin(Math.PI*(.04+.955*u)),.8);
+    const r=.1+2.7*Math.pow(u,1.5);
+    const y=3*Math.sin(u*2.15)*(fuera?.94:1)+.3*Math.abs(s)+Math.sin(u*22)*.04*Math.pow(Math.abs(v),3);
+    return V(r*Math.cos(a)-s*Math.sin(a), y, r*Math.sin(a)+s*Math.cos(a));
+  },.12,new THREE.Color(fuera?'#ff5c93':'#ff9ec2'),2.5+(fuera?.8:0),a);
+}
+// Estambres amarillos y pistilo
+for(let i=0;i<7;i++){
+  const a=i*Math.PI/3+.5, k=i<6?1:0;
+  const eje_=u=>V(Math.cos(a)*1.1*u*u*k, .2+u*(k?3.3:3.8), Math.sin(a)*1.1*u*u*k);
+  hoja(600,(u,v)=>eje_(u).add(V(.045*Math.cos(v*3.14),0,.045*Math.sin(v*3.14))),.08,new THREE.Color('#fff23a'),4,99);
+  hoja(1000,(u,v)=>{
+    const g=Math.sin(Math.PI*(.05+.9*u))*.17;
+    return eje_(1).add(V((u-.5)*.55*Math.sin(a)+g*Math.cos(v*3.14), g*Math.sin(v*3.14), -(u-.5)*.55*Math.cos(a)));
+  },.1,new THREE.Color(k?'#ffc400':'#ffee22'),4.5,99);
+}
+// Cáliz: une el tallo con los pétalos
+hoja(2800,(u,v)=>{
+  const r=.09+.3*u*u, f=v*3.1416;
+  return V(r*Math.cos(f), -.8+u*1.45, r*Math.sin(f));
+},.12,new THREE.Color('#62d69c'),2,99);
+// Tallo y hojas largas
+const verde=new THREE.Color('#62d69c'), NO=99;
+hoja(6000,(u,v)=>V(.11*Math.cos(v*3.1416), -5+u*5.3, .09*Math.sin(v*3.1416)),.12,verde,0,NO);
+for(const a of [.3,3.4]){
+  hoja(5500,(u,v)=>{
+    const r=1.6*u*u+.05, s=v*.45*Math.sin(Math.PI*Math.min(u,.99));
+    return V(r*Math.cos(a)-s*Math.sin(a), -5+u*(a<1?3.6:2.9)+s*s*.4, r*Math.sin(a)+s*Math.cos(a));
+  },.14,verde,1,NO);
+}
+
+const uni={t:{value:0},abre:{value:0},map:{value:new THREE.CanvasTexture(atlas)}};
+uni.map.value.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const ESC=5;
+const vs=`attribute vec3 start,off,color;attribute float delay,petalo;uniform float t,abre;
+varying vec2 vUv;varying vec3 vC;varying float vE;
+vec3 abrir(vec3 p,vec3 ref){
+  if(petalo>50.) return p;
+  vec2 d=vec2(cos(petalo),sin(petalo)), q=vec2(-d.y,d.x);
+  float r=dot(p.xz,d), s=dot(p.xz,q), g=(clamp(abre+sin(petalo*5.)*.12,0.,1.)-1.)*clamp(ref.y/3.,0.,1.)*.75;
+  float r2=r*cos(g)+p.y*sin(g), y2=p.y*cos(g)-r*sin(g);
+  return vec3(r2*d.x+s*q.x, y2, r2*d.y+s*q.y);
+}
+void main(){
+  float e=smoothstep(0.,1.,clamp((t-delay)/3.5,0.,1.));
+  vec3 fin=abrir(position+off,position);
+  vec3 p=mix(start+off*3., fin, e);
+  float h=clamp((p.y+5.)/9.,0.,1.); p.x+=sin(t*.9+p.y*.5)*.14*h*h*e; p.z+=cos(t*.7+p.y*.4)*.1*h*h*e;
+  // las letras nunca bajan de un tamaño mínimo en pantalla, así el lirio se ve también de lejos
+  float dist=-(modelViewMatrix*vec4(p,1.)).z;
+  float lo=length(off)*${ESC.toFixed(2)}+.0001;
+  p+=off*(max(1.,.0052*dist/lo)-1.)*e;
+  float tw=.5+.5*sin(t*3.+delay*37.+position.x*3.);
+  float onda=pow(.5+.5*sin(position.y*.45-t*1.7),8.);
+  vUv=uv;vC=color*(1.+e*(.9*pow(tw,12.)+.5*onda));vE=e;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+}`;
+const lirioGrupo=new THREE.Group(); lirioGrupo.scale.setScalar(ESC); scene.add(lirioGrupo);
+function malla(g,fs,extra){
+  const geo=new THREE.BufferGeometry();
+  const tam={position:3,start:3,off:3,uv:2,color:3,delay:1,petalo:1};
+  for(const n in tam) geo.setAttribute(n,new THREE.Float32BufferAttribute(g[n],tam[n]));
+  const m=new THREE.Mesh(geo,new THREE.ShaderMaterial(Object.assign({uniforms:uni,vertexShader:vs,fragmentShader:fs,side:THREE.DoubleSide},extra)));
+  m.frustumCulled=false; lirioGrupo.add(m);
+}
+malla(txt,`uniform sampler2D map;varying vec2 vUv;varying vec3 vC;
+void main(){float a=clamp(texture2D(map,vUv).a*1.7,0.,1.);if(a<.05)discard;gl_FragColor=vec4(vC,smoothstep(.05,.5,a));}`,{alphaToCoverage:true});
+
+// Resplandor y polvo de luz
+const h=document.createElement('canvas'); h.width=h.height=128;
+const hx=h.getContext('2d'), rg=hx.createRadialGradient(64,64,0,64,64,64);
+rg.addColorStop(0,'rgba(255,255,255,1)'); rg.addColorStop(.25,'rgba(255,255,255,.35)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+hx.fillStyle=rg; hx.fillRect(0,0,128,128);
+const brillo=new THREE.CanvasTexture(h);
+const aura=new THREE.Sprite(new THREE.SpriteMaterial({map:brillo,color:0xff4f94,opacity:.3,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+aura.position.y=9; aura.scale.set(46,46,1); scene.add(aura);
+const cz=document.createElement('canvas'); cz.width=cz.height=128;
+const cx=cz.getContext('2d'); cx.fillStyle='#fff'; cx.shadowColor='#fff'; cx.shadowBlur=14;
+cx.beginPath(); cx.moveTo(64,108);
+cx.bezierCurveTo(4,68,10,20,40,20); cx.bezierCurveTo(54,20,62,30,64,40);
+cx.bezierCurveTo(66,30,74,20,88,20); cx.bezierCurveTo(118,20,124,68,64,108); cx.fill();
+const pos=[], cols=[], paleta=['#ff6fa5','#ff3d7f','#ffc4dc','#ff8fb8','#ffffff','#e0327e'].map(c=>new THREE.Color(c));
+for(let i=0;i<6000;i++){ // esfera de corazones, más densa cerca del centro
+  const r=14+190*Math.pow(Math.random(),.8), a=R(0,6.283), el=Math.asin(R(-1,1));
+  pos.push(r*Math.cos(el)*Math.cos(a), r*Math.sin(el), r*Math.cos(el)*Math.sin(a));
+  const c=paleta[i%paleta.length]; cols.push(c.r,c.g,c.b);
+}
+const pg=new THREE.BufferGeometry();
+pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+pg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+const polvo=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(cz),vertexColors:true,size:1.5,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(polvo);
+
+// Cámara: [segundo, ángulo, distancia, altura cámara, altura mirada]
+const K=[[0,0,15,2,-.5],[7,.8,12,3,-.3],[11,1.6,6,7.5,1.6],[15,2.6,4.5,2.2,1.5],[19,3.8,8,6,.8],[23,5,11,4,0],[27,6.283,16,4,-.8]];
+let t0=performance.now(); window.__entrar=()=>{t0=performance.now();};
+let libre=false, th=0, ph=1.4, dist=11, quieta=false, abreFijo=0;
+const mira=V(0,0,0), dedos=new Map();
+const ver=document.getElementById('ver');
+const el=renderer.domElement;
+const bq=document.getElementById('pausa');
+function etBq(){bq.firstChild.textContent=quieta?'▶':'❚❚'; bq.lastChild.textContent=quieta?'Mover':'Detener';}
+document.getElementById('rep').onclick=()=>{sembrar();t0=performance.now();libre=false;quieta=false;etBq()};
+bq.onclick=()=>{quieta=!quieta;abreFijo=uni.abre.value;bq.textContent=quieta?'▶ Mover flor':'❚❚ Detener flor'};
+function tomar(){ // el control pasa a la persona desde la vista actual
+  if(libre) return; libre=true;
+  const o=cam.position.clone().sub(mira); dist=o.length();
+  th=Math.atan2(o.x,o.z); ph=Math.acos(o.y/dist);
+}
+function girar(dx,dy){th-=dx*.008; ph=Math.min(3.1,Math.max(.04,ph-dy*.008))}
+function mover(dx,dy){
+  const k=dist*.83/innerHeight;
+  mira.addScaledVector(V(1,0,0).applyQuaternion(cam.quaternion),-dx*k)
+      .addScaledVector(V(0,1,0).applyQuaternion(cam.quaternion),dy*k);
+  mira.clampLength(0,90);
+}
+const zoom=f=>dist=Math.min(300,Math.max(.4,dist*f));
+el.oncontextmenu=e=>e.preventDefault();
+el.onpointerdown=e=>{tomar();el.setPointerCapture(e.pointerId);dedos.set(e.pointerId,[e.clientX,e.clientY])};
+el.onpointerup=el.onpointercancel=e=>dedos.delete(e.pointerId);
+el.onpointermove=e=>{
+  const p=dedos.get(e.pointerId); if(!p) return;
+  const dx=e.clientX-p[0], dy=e.clientY-p[1];
+  if(dedos.size===1){ (e.buttons&2||e.shiftKey)?mover(dx,dy):girar(dx,dy); }
+  else{
+    const q=[...dedos].find(d=>d[0]!==e.pointerId)[1];
+    const antes=Math.hypot(p[0]-q[0],p[1]-q[1]), ahora=Math.hypot(e.clientX-q[0],e.clientY-q[1]);
+    if(ahora>0&&antes>0) zoom(antes/ahora);
+    mover(dx/2,dy/2);
+  }
+  dedos.set(e.pointerId,[e.clientX,e.clientY]);
+};
+el.addEventListener('wheel',e=>{e.preventDefault();tomar();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+// Flores flotantes que revelan frases al tocarlas
+function dibujar(tipo){
+  const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+  x.translate(128,128); x.lineJoin='round'; x.lineCap='round';
+  // halo suave detrás de cada flor
+  const col={gerbera:'255,120,90',rosa:'255,40,90',lirio:'255,110,170'}[tipo];
+  const hg=x.createRadialGradient(0,0,10,0,0,126); hg.addColorStop(0,`rgba(${col},.35)`); hg.addColorStop(1,`rgba(${col},0)`);
+  x.fillStyle=hg; x.fillRect(-128,-128,256,256);
+  // pétalo con degradado, borde y nervadura
+  const petalo=(ang,largo,ancho,c0,c1,dist=0,nerv=true,sombra=0)=>{
+    x.save(); x.rotate(ang); x.translate(0,-dist);
+    const g=x.createLinearGradient(0,0,0,-largo); g.addColorStop(0,c0); g.addColorStop(1,c1);
+    x.shadowColor='rgba(40,0,15,.55)'; x.shadowBlur=sombra; x.fillStyle=g;
+    x.beginPath(); x.moveTo(0,0);
+    x.bezierCurveTo(-ancho,-largo*.3,-ancho*.95,-largo*.92,0,-largo);
+    x.bezierCurveTo(ancho*.95,-largo*.92,ancho,-largo*.3,0,0); x.fill();
+    x.shadowBlur=0; x.strokeStyle='rgba(60,0,25,.28)'; x.lineWidth=1; x.stroke();
+    if(nerv){x.strokeStyle='rgba(255,255,255,.22)'; x.beginPath(); x.moveTo(0,-largo*.1); x.lineTo(0,-largo*.85); x.stroke();}
+    x.restore();
+  };
+  const disco=(r,c0,c1)=>{const g=x.createRadialGradient(-r*.3,-r*.3,1,0,0,r); g.addColorStop(0,c0); g.addColorStop(1,c1); x.fillStyle=g; x.beginPath(); x.arc(0,0,r,0,7); x.fill();};
+  if(tipo==='gerbera'){
+    for(let i=0;i<26;i++) petalo(i*6.283/26,100,9,'#b8231f','#ff7a4d',6,true,3);
+    for(let i=0;i<26;i++) petalo(i*6.283/26+.12,92,8,'#d8402a','#ffb066',6,true,3);
+    for(let i=0;i<22;i++) petalo(i*6.283/22+.05,66,8,'#e0502a','#ffd27a',4,true,2);
+    for(let i=0;i<16;i++) petalo(i*6.283/16,36,6,'#7a3a12','#e8a23a',0,false,0);
+    disco(24,'#6b3a14','#2a1206');
+    for(let k=0;k<90;k++){const r=2.2*Math.sqrt(k)*1.12, a=k*2.399; x.fillStyle=k%3?'#e8b04a':'#a86a20'; x.beginPath(); x.arc(Math.cos(a)*r,Math.sin(a)*r,1.5,0,7); x.fill();}
+  }else if(tipo==='rosa'){
+    for(let i=0;i<6;i++) petalo(i*1.047,98,64,'#6a0820','#d4153f',2,false,8);
+    for(let i=0;i<6;i++) petalo(i*1.047+.52,82,56,'#7d0a26','#e8224f',2,false,6);
+    for(let i=0;i<5;i++) petalo(i*1.257+.3,64,46,'#8f0d2d','#f0386a',2,false,6);
+    for(let i=0;i<4;i++) petalo(i*1.571+.8,46,34,'#a01236','#f8587f',2,false,5);
+    for(let k=0;k<5;k++){x.strokeStyle=['rgba(255,170,190,.55)','rgba(70,0,20,.6)'][k%2]; x.lineWidth=2.4; x.beginPath(); x.arc(Math.cos(k)*2,Math.sin(k)*2,38-k*7,k*1.3,k*1.3+3.6); x.stroke();}
+    disco(11,'#ff9ab5','#a01236');
+    x.strokeStyle='rgba(255,220,230,.6)'; x.lineWidth=1.6; x.beginPath(); x.arc(0,0,6,0,4.5); x.stroke();
+  }else{
+    // lirio visto de frente: 6 pétalos en punta, pecas, estambres con antera
+    const punta=(ang,largo,ancho,c0,c1,sombra)=>{
+      x.save(); x.rotate(ang);
+      const g=x.createLinearGradient(0,0,0,-largo); g.addColorStop(0,c0); g.addColorStop(.55,c1); g.addColorStop(1,'#ffe3ee');
+      x.shadowColor='rgba(60,0,35,.5)'; x.shadowBlur=sombra; x.fillStyle=g;
+      x.beginPath(); x.moveTo(0,0);
+      x.bezierCurveTo(-ancho*1.2,-largo*.25,-ancho*1.1,-largo*.7,0,-largo);
+      x.bezierCurveTo(ancho*1.1,-largo*.7,ancho*1.2,-largo*.25,0,0); x.fill();
+      x.shadowBlur=0; x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=1.2; x.stroke();
+      x.strokeStyle='rgba(255,240,245,.6)'; x.lineWidth=2; x.beginPath(); x.moveTo(0,-8); x.lineTo(0,-largo*.9); x.stroke();
+      for(let k=0;k<16;k++){
+        const yy=-largo*(.15+Math.random()*.5), xx=(Math.random()-.5)*ancho*1.1;
+        x.fillStyle='rgba(130,0,70,.75)'; x.beginPath(); x.arc(xx,yy,1+Math.random()*1.4,0,7); x.fill();
+      }
+      x.restore();
+    };
+    for(let i=0;i<3;i++) punta(i*2.094,104,15,'#b0125a','#ff6fa5',6);
+    for(let i=0;i<3;i++) punta(i*2.094+1.047,100,19,'#c21a69','#ff8bb8',6);
+    const gg=x.createRadialGradient(0,0,1,0,0,30); gg.addColorStop(0,'#f3ffb0'); gg.addColorStop(1,'rgba(243,255,176,0)');
+    x.fillStyle=gg; x.beginPath(); x.arc(0,0,30,0,7); x.fill();
+    for(let i=0;i<6;i++){
+      x.save(); x.rotate(i*1.047+.3);
+      x.strokeStyle='#e8f7b8'; x.lineWidth=2.2; x.beginPath(); x.moveTo(0,0); x.quadraticCurveTo(6,-22,0,-48); x.stroke();
+      x.fillStyle='#ffb52e'; x.beginPath(); x.ellipse(0,-50,4.5,10,0,0,7); x.fill();
+      x.fillStyle='#8a4a10'; for(let k=0;k<5;k++){x.beginPath(); x.arc(k%2?1.5:-1.5,-56+k*3,1,0,7); x.fill();}
+      x.restore();
+    }
+    x.strokeStyle='#d9f5a0'; x.lineWidth=3; x.beginPath(); x.moveTo(0,0); x.lineTo(0,-34); x.stroke();
+    x.fillStyle='#ff9e2c'; x.beginPath(); x.arc(0,-36,3.5,0,7); x.fill();
+  }
+  // gotas de rocío y destellos
+  for(let k=0;k<5;k++){const a=Math.random()*6.283, r=20+Math.random()*60, gx=Math.cos(a)*r, gy=Math.sin(a)*r;
+    x.fillStyle='rgba(255,255,255,.55)'; x.beginPath(); x.arc(gx,gy,2.6,0,7); x.fill();
+    x.fillStyle='rgba(255,255,255,.9)'; x.beginPath(); x.arc(gx-.8,gy-.8,1,0,7); x.fill();}
+  for(let k=0;k<4;k++){const a=Math.random()*6.283, r=15+Math.random()*75;
+    x.save(); x.translate(Math.cos(a)*r,Math.sin(a)*r); x.shadowColor='#fff'; x.shadowBlur=8; x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=1.3;
+    x.beginPath(); x.moveTo(-6,0); x.lineTo(6,0); x.moveTo(0,-6); x.lineTo(0,6); x.stroke(); x.restore();}
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+const frasesFlor={"rosa": ["Te extraño demasiado mi blanquita y no hay hora del día en que no te piense", "Recuerdo cada centímetro de tu carita y la dibujo con los ojos cerrados", "Me hace hace mucha falta sentir tus abrasitos tan calidos y hermosos", "Daría lo que fuera por sentir otra vez tus labios sobre los míos", "Cierro los ojos y todavía te huelo todavía te siento todavía te amo igual", "Quiero besarte la frente, las mejillas y todo lo que me hace falta de ti", "Mi cuerpo te extraña casi tanto como mi corazón", "Quiero volver a dormir con tu cabeza en mi pecho y tu mano sobre la mia", "Cada noche sueño contigo y anhelo despertar a tu lado", "Me quemo por dentro de tantas ganas de abrazarte y besarte", "Eres lo que siempre yo soñe", "Eres el amor de mi vida y la mujer que más amo", "Quiero perderme en tu cuello, en tu perfume, en tu respiración tranquila", "Aún siento tus caricias en mi piel como si fueran de ayer", "Cuando me mirabas, el mundo se detenía y yo solo quería quedarme ahí", "Mis manos extrañan tu cintura y mis labios extrañan tu nombre", "Hay besos que se olvidan, y los tuyos se quedaron viviendo en mí", "Quiero abrazarte tan fuerte que se acomode cada pedacito de nosotros", "Ojalá pudiera apagar el mundo y quedarme contigo hasta que amanezca", "Te deseo con una ternura que no sabía que existía", "Mi piel sigue guardando el lugar exacto donde tú cabías", "Me tiembla el pulso cada vez que imagino tu mano buscando la mía", "Tengo tantas ganas de ti que hasta el silencio me habla de tus labios", "Quiero despertarte con besitos despacio y ver cómo sonríes sin abrir los ojos", "Nada se compara con la sensación de tenerte entre mis brazos", "Extraño hasta el sonido de tu respiración cuando te quedabas dormida conmigo", "Quiero volver a ser el lugar donde descansas y el abrazo donde te escondes", "Mi corazón se acelera nada más de pensar en tu mirada acercándose a mi boca", "Te llevo en la piel, en los labios y en cada rincón donde aún huele a ti", "Hay noches que solo quiero un abrazo tuyo y que el tiempo se olvide de seguir", "Cada latido mío tiene tu nombre escrito por dentro", "No existe distancia que logre apagar lo que mi cuerpo siente por ti", "Te quiero cerquita de mi, porque tu eres mi hogar", "Eres mi deseo más grande y mi calma más profunda al mismo tiempo"], "gerbera": ["Me sé de memoria cada detalle de tus ojitos y todavía me sorprenden", "Tu voz tiene un tono tan hermoso que lo escucho en mi mente cuando no estás", "Recuerdo la forma en que te brillaban los ojitos cuando nos reíamos", "Tu carita sigue siendo la primera imagen que veo cuando cierro los ojos", "Mi blanquita preciosa no paro de enamorarme de ti todos los días", "Me enamoré de tu risa antes de darme cuenta de que ya no podía vivir sin ella", "Tus mejillas suaves son un lugar al que quiero volver cada día", "Hay un tono especial en tu voz cuando dices mi nombre, y es mi sonido favorito", "Tus pestañas, tus cejitas, tu naricita, todo en ti es un poema que quiero leer de nuevo", "Cada vez que sonreías, mi día entero se arreglaba", "Tus ojitos tienen un brillo que ninguna estrella ha logrado imitar", "Recuerdo cómo se te marcaba la sonrisa y cómo se me detenía el corazón", "Me encanta cómo te sonrojas, cómo te ríes de tus propios chistes, cómo eres tú", "Ojalá pudieras verte como te veo yo, porque eres lo más hermoso que conozco y veo", "Hasta tus silencios me parecen hermosos cuando están cerca de mí", "Tu forma de decir mi nombre le da música a todo lo que soy", "Cada detalle tuyo está guardado en mí como un tesoro que nunca voy a perder", "Me acuerdo de tu risa en las mañanas y de cómo todo se iluminaba con ella", "Tu mirada tierna me hizo creer en cosas que antes ni imaginaba", "Con solo mirarte, sentía que todo en mi vida había encontrado su lugar", "Tus manitos pequeñitas encajaban en las mías como si siempre hubieran sido de ellas", "Me gusta hasta la manera en que frunces el ceño cuando algo te preocupa", "Soy feliz solo con recordar cómo se veía tu carita al despertar", "Eres la mujer más preciosa que mis ojos han visto y que mi corazón ha elegido", "Tu voz tranquila era mi paz y no sabía cuánto la necesitaba hasta que me faltó", "Cada gesto tuyo era una pequeña obra de arte que yo tenía la suerte de ver", "Tus ojitos me miraban con tanta ternura que aún me abrigan en las noches", "Me quedé enamorado de tu forma de caminar, de reír y de mirarme", "Si me dieran a escoger una sola cosa, escogería volver a escucharte reír y decirme ya nada ya ujh", "Tu cabello, tu piel, tu perfume, todo en ti es bello y perfecto", "Tu nombre me suena a toda una vida juntos de la mano", "Hasta lo más pequeño de ti, lo recuerdo con una claridad que me hace sonreír", "Me enamoré de ti entera, con tus moquitos, tus ojitos y tu corazoncito de pollito"], "lirio": ["Eres my girl <3, mi blanquita, mi 24 de diciembre, y siempre lo serás", "El 24 de diciembre dejó de ser una fecha y se convirtió en tu nombre para mí", "Contigo aprendí que querer es quedarse, y yo me quedo contigo en cada pensamiento y en cada momento", "Te amo con todo mi corazón, con todo lo que soy y con todo lo que seré", "Estoy completamente enamorado de ti, y no pienso dejar de estarlo", "Mi amor por ti es tan grande que no cabe en un solo idioma", "Si pudiera escoger de nuevo, te elegiría en cada vida y en cada diciembre", "Quiero ser tu hogar, tu abrazo, tu risa, el amor de tu vida y tu esposo", "Te prometo cuidarte, escucharte y quererte como mereces ser querida", "Mi 24 de diciembre favorito sería uno contigo, abrazados viendo el atardecer en ese hermoso parque", "No importa cuánto tarde, mi corazón sabe esperarte con paciencia y con amor", "Quiero que sepas que no hay un solo día en que mi amor por ti no crezca un mucho más", "Eres la persona con la que quiero compartir mis mañanas, mis miedos y mis sueños", "Aprendí a amarte mucho más de lo que ya te amaba, y como no amarte blanquita mía", "Mi corazón tiene tu nombre desde antes de que yo lo supiera", "Quiero cuidarte las alegrías, abrazarte las tristezas y quedarme siempre a tu lado", "Eres mi razón, mi calma, mi hogar y mi más hermoso deseo cumplido", "Si algún día me das la oportunidad, no habrá un solo día en que dude de amarte", "Quiero llenar tu vida de detalles pequeños que te hagan sentir infinitamente querida, amada y cuidada", "Te amo desde lo más profundo del alma y hasta la luna de ida y vuelta en pasitos de tortugita", "Mi mayor sueño eres tu", "Contigo quiero construirlo todo, porque soy tu ingeniero y quiero construir un mundo a tu lado", "Dame un beshito uno chiquirititititititititito shi?", "Eres el amor de mi vida, y mi vida entera quiere decírtelo", "Sigo aquí, con el corazón abierto, esperando que algún día quieras volver a mirarme", "Quiero ser tu persona favorita, hoy, mañana y cada 24 de diciembre", "Nadie me ha hecho sentir lo que tú, y no creo que nadie lo logre jamás", "Si el amor tiene un rostro, es el tuyo, y si tiene una voz, es la tuya", "Te llevo conmigo en cada pensamiento, en cada canción y en cada latido de mi corazón", "Tú no eres un capítulo que se cierra, eres el libro que quiero seguir escribiendo toda mi vida", "Tú y yo no tenemos caminos separados, porque tú eres mi camino", "Dame otro beshito un poquititititito chiquititititititititito shishi?", "Te amo, te amo cien mil veces, un millón de veces, te amo para siempre mi bonita"]};
+const flores=[];
+// 100 flores, cada una con su propia frase
+const texturas={};
+function ubicar(){ // repartidas por todo el universo, en todas direcciones y a distintas distancias
+  const r=40+230*Math.cbrt(Math.random()), a=R(0,6.283), el=Math.asin(R(-.85,.85));
+  const c=V(r*Math.cos(el)*Math.cos(a), r*Math.sin(el), r*Math.cos(el)*Math.sin(a));
+  return {c, esc:.6+r*.012};
+}
+function sembrar(){
+  for(const f of flores) scene.remove(f);
+  flores.length=0; leidas=0;
+  ['rosa','gerbera','lirio'].forEach(tipo=>{
+    const tex=texturas[tipo]||(texturas[tipo]=dibujar(tipo));
+    frasesFlor[tipo].forEach(txt=>{
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,rotation:0}));
+      sp.userData={r0:R(-.5,.5),tipo,frase:txt,muriendo:false,fade:1,...ubicar(),A:R(2,9),w:[R(.15,.4),R(.2,.5),R(.15,.4)],ph:[R(0,6),R(0,6),R(0,6)],k:1,t:R(1,1.4)}; sp.userData.t*=sp.userData.esc;
+      sp.scale.set(1.3,1.3,1);
+      const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:brillo,color:{rosa:0xff3366,gerbera:0xffa23a,lirio:0xff7ac0}[tipo],transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending}));
+      halo.scale.set(2.1,2.1,1); sp.add(halo); sp.userData.halo=halo;
+      scene.add(sp); flores.push(sp);
+    });
+  });
+  if(typeof pista!=='undefined'){pista.style.opacity=1; pista.textContent='♡ Cada flor guarda algo que quiero decirte. Tócalas ♡';}
+}
+function flotar(t){
+  for(let n=flores.length-1;n>=0;n--){
+    const f=flores[n], d=f.userData;
+    f.position.set(d.c.x+Math.sin(t*d.w[0]+d.ph[0])*d.A, d.c.y+Math.sin(t*d.w[1]+d.ph[1])*d.A*.6, d.c.z+Math.cos(t*d.w[2]+d.ph[2])*d.A);
+    const dc=f.position.distanceTo(cam.position), sc=innerWidth<innerHeight?Math.min(Math.max(2.6*d.t,.08*dc),.17*dc):Math.min(Math.max(2.3*d.t,.05*dc),.12*dc);
+    f.material.rotation=d.r0+Math.sin(t*.5+d.ph[0])*.25;
+    if(d.muriendo){
+      d.fade-=.025; f.material.opacity=Math.max(0,d.fade); d.halo.material.opacity=.9*Math.max(0,d.fade);
+      f.scale.setScalar(sc*(1.6+(1-d.fade)*.8));
+      if(d.fade<=0){scene.remove(f); flores.splice(n,1);}
+    }else{
+      d.k+=(1-d.k)*.1; f.scale.setScalar(sc*d.k*(1+.05*Math.sin(t*2+d.ph[1])));
+      d.halo.material.opacity=.38+.22*Math.sin(t*2+d.ph[2]);
+    }
+  }
+}
+const caja=document.getElementById('frase'), pista=document.getElementById('pista'), rayo=new THREE.Raycaster();
+let ocultar=0, ini=[0,0], leidas=0;
+sembrar();
+el.addEventListener('pointerdown',e=>ini=[e.clientX,e.clientY]);
+el.addEventListener('click',e=>{
+  if(Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8) return;
+  // selección por pantalla, con zona de toque generosa para el dedo
+  const tf=Math.tan(cam.fov*Math.PI/360); let mejor=null, mejorD=1e9;
+  for(const f of flores){
+    if(f.userData.muriendo) continue;
+    const w=f.position.clone().project(cam); if(w.z>1) continue;
+    const sx=(w.x+1)/2*innerWidth, sy=(1-w.y)/2*innerHeight;
+    const dc=f.position.distanceTo(cam.position), rad=(f.scale.x/2)/(dc*tf)*innerHeight/2;
+    const lim=Math.max(40,rad*1.3), dd=Math.hypot(sx-e.clientX,sy-e.clientY)/lim;
+    if(dd<1 && dd<mejorD){mejorD=dd; mejor=f;}
+  }
+  if(!mejor) return;
+  const d=mejor.userData; clearTimeout(ocultar);
+  caja.textContent=d.frase; caja.classList.add('on'); document.body.classList.add('fon');
+  d.muriendo=true; leidas++; estallar(mejor.position);
+  const quedan=flores.filter(f=>!f.userData.muriendo).length;
+  pista.textContent=quedan?'♡ Te faltan '+quedan+' flores por abrir ♡':'♡ Abriste todas mis flores ♡';
+  ocultar=setTimeout(cerrar,9000);
+});
+function cerrar(){caja.classList.remove('on');document.body.classList.remove('fon');}
+caja.onclick=()=>{clearTimeout(ocultar);cerrar();};
+
+
+// ===== Efectos románticos =====
+function lienzo(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c);}
+const aditivo=(map,color,op)=>new THREE.SpriteMaterial({map,color,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending});
+// estrellas lejanas
+{const p=[]; for(let i=0;i<2500;i++){const r=500+500*Math.random(), a=R(0,6.283), el=Math.asin(R(-1,1)); p.push(r*Math.cos(el)*Math.cos(a), r*Math.sin(el), r*Math.cos(el)*Math.sin(a));}
+ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({map:brillo,color:0xffe6f2,size:6,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));}
+// pétalos que caen con el viento
+const texPetalo=lienzo(64,96,g=>{g.translate(32,48); const gr=g.createLinearGradient(0,-44,0,44); gr.addColorStop(0,'#ffa3c6'); gr.addColorStop(1,'#d81b60'); g.fillStyle=gr;
+  g.beginPath(); g.moveTo(0,44); g.bezierCurveTo(34,24,30,-30,0,-44); g.bezierCurveTo(-30,-30,-34,24,0,44); g.fill();
+  g.strokeStyle='rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(0,36); g.lineTo(0,-30); g.stroke();});
+const petalos=[];
+for(let i=0;i<70;i++){
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texPetalo,transparent:true,opacity:.9,depthWrite:false,color:i%3?0xffffff:0xffc0d8}));
+  sp.userData={x:R(-70,70),y:R(-50,70),z:R(-70,70),v:R(.8,2),f:R(0,6),s:R(2,4.5),g:R(-1,1)}; scene.add(sp); petalos.push(sp);
+}
+function caerPetalos(t,dt){for(const p of petalos){const d=p.userData; d.y-=d.v*dt*2; if(d.y<-55) d.y=70;
+  p.position.set(d.x+Math.sin(t*.6+d.f)*5,d.y,d.z+Math.cos(t*.5+d.f)*5); p.material.rotation+=d.g*dt*1.2;
+  const dc=p.position.distanceTo(cam.position), sz=Math.min(d.s,.05*dc);
+  p.scale.set(sz*.6,sz,1); p.material.opacity=.9*Math.min(1,Math.max(0,(dc-8)/14));}}
+// luciérnagas doradas
+const NL=260, lp=new Float32Array(NL*3), lv=[];
+for(let i=0;i<NL;i++){lp[i*3]=R(-45,45); lp[i*3+1]=R(-35,50); lp[i*3+2]=R(-45,45); lv.push(R(.5,2),R(0,6));}
+const lg=new THREE.BufferGeometry(), latp=new THREE.BufferAttribute(lp,3); lg.setAttribute('position',latp);
+const luci=new THREE.Points(lg,new THREE.PointsMaterial({map:brillo,color:0xffe08a,size:1.8,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); luci.frustumCulled=false; scene.add(luci);
+function luciernagas(t,dt){for(let i=0;i<NL;i++){lp[i*3+1]+=lv[i*2]*dt; lp[i*3]+=Math.sin(t*.7+lv[i*2+1])*dt*1.5; if(lp[i*3+1]>55) lp[i*3+1]=-35;}
+  latp.needsUpdate=true; luci.material.opacity=.7+.3*Math.sin(t*3);}
+// estrellas fugaces
+const fugaz=new THREE.Sprite(aditivo(lienzo(256,16,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(255,255,255,1)'); g.fillStyle=gr; g.fillRect(0,h/2-2,w,4);}),0xffd6e8,0));
+fugaz.scale.set(30,1.6,1); scene.add(fugaz);
+const fz={on:false,t:0,sig:6,x:0,y:0,a:0};
+function estrellaFugaz(t,dt){
+  if(!fz.on){ if(t>fz.sig){fz.on=true; fz.t=0; fz.a=Math.random()<.5?-R(.3,.7):Math.PI+R(.3,.7); fz.x=R(-40,30); fz.y=R(15,40);} return; }
+  fz.t+=dt; const k=fz.t/1.1;
+  if(k>=1){fz.on=false; fz.sig=t+R(5,10); fugaz.material.opacity=0; return;}
+  const fw=cam.getWorldDirection(V(0,0,0)), rg=V(0,0,0).setFromMatrixColumn(cam.matrixWorld,0), up=V(0,0,0).setFromMatrixColumn(cam.matrixWorld,1);
+  fugaz.position.copy(cam.position).addScaledVector(fw,90).addScaledVector(rg,fz.x+Math.cos(fz.a)*k*70).addScaledVector(up,fz.y+Math.sin(fz.a)*k*70);
+  fugaz.material.rotation=fz.a; fugaz.material.opacity=Math.sin(k*Math.PI)*.9;
+}
+// lluvia de corazones al abrir una flor
+const texCoraz=new THREE.CanvasTexture(cz), rafagas=[];
+function estallar(pos){
+  const dc=pos.distanceTo(cam.position);
+  for(let i=0;i<20;i++){
+    const sp=new THREE.Sprite(aditivo(texCoraz,[0xff6fa5,0xff3d7f,0xffc4dc,0xff8fb8][i%4],1));
+    sp.position.copy(pos); const s=dc*R(.02,.045); sp.scale.set(s,s,1);
+    sp.userData={v:V(R(-1,1),R(-.3,1),R(-1,1)).normalize().multiplyScalar(dc*R(.12,.3)),vida:1.8};
+    scene.add(sp); rafagas.push(sp);
+  }
+}
+function rafaga(dt){
+  for(let i=rafagas.length-1;i>=0;i--){const p=rafagas[i], d=p.userData;
+    d.vida-=dt; p.position.addScaledVector(d.v,dt); d.v.y+=dt*1.5; d.v.multiplyScalar(.985); p.material.opacity=Math.max(0,d.vida/1.8);
+    if(d.vida<=0){scene.remove(p); rafagas.splice(i,1);}}
+}
+// ===== Tercera parte: universo hecho de "Te amo" =====
+let modo3=false, t3=0, galaxia=null, finalDesde=0;
+const seguirBt=document.getElementById('seguir');
+function construirGalaxia(){
+  if(galaxia) return;
+  const texto=lienzo(128,128,(g,w,h)=>{g.font='italic 600 40px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle'; g.shadowColor='#fff'; g.shadowBlur=6; g.fillStyle='#fff'; g.fillText('Te amo',w/2,h/2,118);});
+  const paleta=[0xff8fb8,0xffd27a,0x8fd8ff,0xc4a1ff].map(c=>new THREE.Color(c)), blanco=new THREE.Color(0xfff0d6), rojo=new THREE.Color(0xff5c7a);
+  galaxia=new THREE.Group();
+  const capa=(N,tam,RR)=>{
+    const pos=new Float32Array(N*3), col=new Float32Array(N*3);
+    for(let i=0;i<N;i++){
+      const r=RR*Math.pow(Math.random(),.62), brazo=i%4, th=brazo*Math.PI/2+(r/RR)*5.4+(Math.random()+Math.random()+Math.random()-1.5)*.5*(.35+r/RR);
+      const grosor=(9*Math.pow(1-r/RR,1.3)+1.6)*(Math.random()+Math.random()+Math.random()-1.5);
+      pos[i*3]=Math.cos(th)*r; pos[i*3+1]=grosor; pos[i*3+2]=Math.sin(th)*r;
+      const c=paleta[brazo].clone().lerp(blanco,Math.max(0,.6-r/RR)*.9);
+      if(Math.random()<.08) c.copy(Math.random()<.5?rojo:blanco);
+      col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+    }
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const p=new THREE.Points(g,new THREE.PointsMaterial({map:texto,vertexColors:true,size:tam,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
+    p.frustumCulled=false; return p;
+  };
+  const movil=innerWidth<700;
+  galaxia.add(capa(movil?14000:30000,3.4,150)); galaxia.add(capa(movil?500:1100,9,150));
+  galaxia.visible=false; scene.add(galaxia);
+}
+window.__prepararUniverso=construirGalaxia;
+window.__mostrarUniverso=()=>{
+  construirGalaxia();
+  lirioGrupo.visible=false; aura.visible=false; polvo.visible=false; luci.visible=false; for(const p of petalos) p.visible=false;
+  galaxia.visible=true; modo3=true; t3=performance.now(); libre=false;
+  document.body.classList.add('universo');
+};
+seguirBt.onclick=()=>{seguirBt.classList.remove('on'); seguirBt.style.pointerEvents='none'; construirGalaxia(); navidad();};
+let ultimoF=performance.now();
+(function anima(){
+  requestAnimationFrame(anima);
+  const t=(performance.now()-t0)/1000;
+  uni.t.value=t; flotar(t);
+  const ahora=performance.now(), dt=Math.min(.05,(ahora-ultimoF)/1000); ultimoF=ahora;
+  if(!modo3){
+    if(flores.length===0 && !document.body.classList.contains('fon')){
+      if(!finalDesde) finalDesde=performance.now();
+      if(performance.now()-finalDesde>4500) seguirBt.classList.add('on');
+    }else{finalDesde=0; seguirBt.classList.remove('on');}
+  }else galaxia.rotation.y+=dt*.035;
+  caerPetalos(t,dt); luciernagas(t,dt); estrellaFugaz(t,dt); rafaga(dt);
+  polvo.material.size=1.5*(1+.15*Math.sin(t*1.7));
+  // los idiomas pasan uno por uno
+  const p=pares[Math.floor(t/1.3)%pares.length];
+  if(ver.dataset.i!==p[0]){ver.dataset.i=p[0];ver.firstChild.textContent=p[1];ver.lastChild.textContent=p[0];}
+  polvo.rotation.y=t*.03; polvo.position.y=Math.sin(t*.3)*.3;
+  aura.material.opacity=Math.min(1,t/7)*(.22+.1*uni.abre.value);
+  // ciclo de 8 s: abre y cierra
+  uni.abre.value=quieta?abreFijo:(t<7?0:.5-.5*Math.cos((t-7)*Math.PI/5));
+  if(libre){
+    const r=dist*Math.sin(ph);
+    cam.position.set(mira.x+r*Math.sin(th), mira.y+dist*Math.cos(ph), mira.z+r*Math.cos(th));
+  }else if(modo3){
+    const tt=(performance.now()-t3)/1000, a=tt*.07, d=250-Math.min(70,tt*3.5);
+    cam.position.set(Math.sin(a)*d, 70+30*Math.sin(tt*.2), Math.cos(a)*d); mira.set(0,0,0);
+  }else{
+    let i=0; while(i<K.length-2 && t>K[i+1][0]) i++;
+    const a=K[i], b=K[i+1];
+    const m=Math.min(1,(t-a[0])/(b[0]-a[0]));
+    const P=n=>K[Math.max(0,Math.min(K.length-1,n))];
+    const cr=(p,q,r,w)=>.5*(2*q+(-p+r)*m+(2*p-5*q+4*r-w)*m*m+(-p+3*q-3*r+w)*m*m*m);
+    const v=j=>cr(P(i-1)[j],a[j],b[j],P(i+2)[j]);
+    const ang=v(1)+Math.max(0,t-27)*.15, d=v(2)*ESC*.62*Math.max(1,.75/cam.aspect);
+    cam.position.set(Math.sin(ang)*d, v(3)*ESC, Math.cos(ang)*d);
+    mira.set(0,v(4)*ESC,0);
+  }
+  cam.lookAt(mira);
+  document.getElementById('n').textContent=Math.floor(total*Math.min(1,t/6)).toLocaleString('en-US');
+  document.getElementById('cita').style.opacity=flores.length===0?1:0;
+  renderer.render(scene,cam);
+})();
+// Los navegadores solo permiten sonido después de un toque
+// Lista de canciones (si un archivo no existe, se salta a la siguiente)
+const canciones=[
+  {t:'Nuestra canción', a:['cancion.mp3.mp3','cancion.mp3']},
+  {t:'My Girl', a:['my-girl.mp3','My Girl.mp3','my-girl.mp3.mp3','My Girl.mp3.mp3']},
+  {t:'Patadas de ahogado', a:['patadas-de-ahogado.mp3','Patadas de ahogado.mp3','patadas-de-ahogado.mp3.mp3','Patadas de ahogado.mp3.mp3']},
+  {t:'AquelNapp', a:['aquelnapp.mp3','AquelNapp.mp3','aquelnapp.mp3.mp3','AquelNapp.mp3.mp3']}
+];
+const mus=document.getElementById('mus'), son=document.getElementById('son'), listaBt=document.getElementById('lista'), panel=document.getElementById('panel');
+let actual=0, intento=0;
+const rotulo=()=>{son.firstChild.textContent=mus.paused?'♪':'❚❚'; pintaPanel();};
+function pintaPanel(){
+  panel.innerHTML='<h4>Nuestras canciones</h4>';
+  canciones.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className=(i===actual&&!mus.paused?'sona':'')+(c.ok===false?' falta':'');
+    b.textContent=(i===actual&&!mus.paused?'♥ ':'♪ ')+c.t+(c.ok===false?' (falta el archivo)':'');
+    b.onclick=()=>{ if(c.ok===false) return; cargar(i,0,true); };
+    panel.appendChild(b);
+  });
+  const n=document.createElement('small'); n.textContent='Se reproducen una tras otra.'; panel.appendChild(n);
+}
+function cargar(i,k,reproducir){
+  actual=i; intento=k;
+  mus.src=encodeURI(canciones[i].a[k]);
+  if(reproducir) mus.play().catch(()=>{});
+  pintaPanel();
+}
+function siguiente(){
+  for(let n=1;n<=canciones.length;n++){
+    const i=(actual+n)%canciones.length;
+    if(canciones[i].ok!==false){cargar(i,0,true); return;}
+  }
+}
+mus.onerror=()=>{ // prueba otro nombre de archivo y, si no existe, marca la canción y sigue
+  if(intento+1<canciones[actual].a.length){cargar(actual,intento+1,true); return;}
+  canciones[actual].ok=false; pintaPanel();
+  if(canciones.some(c=>c.ok!==false)) siguiente();
+};
+mus.onended=siguiente;
+mus.onplay=mus.onpause=rotulo;
+son.onclick=()=>mus.paused?mus.play().catch(()=>{}):mus.pause();
+listaBt.onclick=()=>{pintaPanel(); panel.classList.toggle('on');};
+pintaPanel();
+addEventListener('pointerdown',e=>{if(e.target!==son&&!e.target.closest('#lista,#panel')) mus.play().catch(()=>{})},{once:true});
+}
+setTimeout(iniciar,80);
+</script>
+</body>
+</html>
