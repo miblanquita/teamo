@@ -69,7 +69,8 @@ body.fon #cita{opacity:0!important}
 #amor3{left:0;width:100%;bottom:12%;text-align:center;font:600 clamp(26px,7vw,40px)/1.3 'Dancing Script',Georgia,cursive;color:#fff1e6;text-shadow:0 0 16px #e0708a,0 0 4px #000;opacity:0;pointer-events:none;transition:opacity 3s 4s}
 #amor3 small{display:block;margin-top:6px;font:14px system-ui;color:#f0c9cf;letter-spacing:.04em}
 body.universo #amor3{opacity:1}
-body.universo #hud,body.universo #pista,body.universo #ver,body.universo #cita,body.universo #seguir,body.universo #rep,body.universo #pausa,body.universo #frase{display:none!important}
+body.universo #hud,body.universo #pista,body.universo #ver,body.universo #cita,body.universo #seguir,body.universo #rep,body.universo #pausa{display:none!important}
+body.fon #amor3{opacity:0!important}
 </style>
 </head>
 <body>
@@ -82,7 +83,7 @@ body.universo #hud,body.universo #pista,body.universo #ver,body.universo #cita,b
 <div id="cita">Te amo 3 millones, preciosa.<br>No tenemos caminos separados porque tú eres mi camino<br>y siempre vas a ser mi camino. ♥</div>
 <button id="pausa" class="cor"><i>❚❚</i><small>Detener</small></button>
 <button id="seguir">Continuar</button>
-<div id="amor3">Te amo en todos los colores del universo ♥<small>Gira, acércate y lee cada “Te amo”</small></div>
+<div id="amor3">Te amo en todos los universos &lt;3<small>Más de un millón de “Te amo”. Toca las estrellas grandes ✦</small></div>
 <audio id="mus" src="cancion.mp3.mp3" preload="auto"></audio>
 <button id="son" class="cor"><i>♪</i><small>Música</small></button>
 <button id="lista" class="cor"><i>♫</i><small>Canciones</small></button>
@@ -610,6 +611,7 @@ sembrar();
 el.addEventListener('pointerdown',e=>ini=[e.clientX,e.clientY]);
 el.addEventListener('click',e=>{
   if(Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8) return;
+  if(modo3){tocarEstrella(e); return;}
   // selección por pantalla, con zona de toque generosa para el dedo
   const tf=Math.tan(cam.fov*Math.PI/360); let mejor=null, mejorD=1e9;
   for(const f of flores){
@@ -687,37 +689,125 @@ function rafaga(dt){
     d.vida-=dt; p.position.addScaledVector(d.v,dt); d.v.y+=dt*1.5; d.v.multiplyScalar(.985); p.material.opacity=Math.max(0,d.vida/1.8);
     if(d.vida<=0){scene.remove(p); rafagas.splice(i,1);}}
 }
+function tocarEstrella(e){
+  const tf=Math.tan(cam.fov*Math.PI/360); let mejor=null, mejorD=1e9;
+  for(const st of estrellas){
+    const w=st.getWorldPosition(V(0,0,0)); const dc=w.distanceTo(cam.position), rad=(st.scale.x/2)/(dc*tf)*innerHeight/2;
+    w.project(cam); if(w.z>1) continue;
+    const sx=(w.x+1)/2*innerWidth, sy=(1-w.y)/2*innerHeight, lim=Math.max(46,rad*1.4), dd=Math.hypot(sx-e.clientX,sy-e.clientY)/lim;
+    if(dd<1 && dd<mejorD){mejorD=dd; mejor=st;}
+  }
+  if(!mejor) return;
+  clearTimeout(ocultar); mejor.userData.k=2;
+  caja.textContent=mejor.userData.texto; caja.classList.add('on'); document.body.classList.add('fon');
+  ocultar=setTimeout(cerrar,14000);
+}
 // ===== Tercera parte: universo hecho de "Te amo" =====
 let modo3=false, t3=0, galaxia=null, finalDesde=0;
 const seguirBt=document.getElementById('seguir');
+// Textos de las estrellas grandes (cámbialos por los mensajes reales; puedes dejar entre 10 y 12)
+const textosEstrellas=[
+  'Aquí aparecerá el primer mensaje que me envíes ♥',
+  'Aquí aparecerá el segundo mensaje',
+  'Aquí aparecerá el tercer mensaje',
+  'Aquí aparecerá el cuarto mensaje',
+  'Aquí aparecerá el quinto mensaje',
+  'Aquí aparecerá el sexto mensaje',
+  'Aquí aparecerá el séptimo mensaje',
+  'Aquí aparecerá el octavo mensaje',
+  'Aquí aparecerá el noveno mensaje',
+  'Aquí aparecerá el décimo mensaje',
+  'Aquí aparecerá el undécimo mensaje',
+  'Aquí aparecerá el último mensaje ♥'
+];
+const estrellas=[], anillos=[];
+let galaxiaIniciada=false, fondo3=null;
 function construirGalaxia(){
-  if(galaxia) return;
+  if(galaxiaIniciada) return; galaxiaIniciada=true;
   const texto=lienzo(128,128,(g,w,h)=>{g.font='italic 600 40px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle'; g.shadowColor='#fff'; g.shadowBlur=6; g.fillStyle='#fff'; g.fillText('Te amo',w/2,h/2,118);});
-  const paleta=[0xff8fb8,0xffd27a,0x8fd8ff,0xc4a1ff].map(c=>new THREE.Color(c)), blanco=new THREE.Color(0xfff0d6), rojo=new THREE.Color(0xff5c7a);
-  galaxia=new THREE.Group();
-  const capa=(N,tam,RR)=>{
+  const hex=c=>[(c>>16&255)/255,(c>>8&255)/255,(c&255)/255];
+  const paleta=[0xff8fb8,0xffd27a,0x8fd8ff,0xc4a1ff].map(hex), blanco=hex(0xfff0d6), rojo=hex(0xff5c7a);
+  galaxia=new THREE.Group(); galaxia.visible=false; scene.add(galaxia);
+  const gauss=()=>Math.random()+Math.random()+Math.random()-1.5;
+  // capa de palabras "Te amo": N palabras repartidas en 4 brazos en espiral
+  const capa=(N,tam,RR,opt={})=>{
+    const disp=opt.disp||1, gro=opt.gro||1, pastel=opt.pastel||0, op=opt.op||.95;
     const pos=new Float32Array(N*3), col=new Float32Array(N*3);
     for(let i=0;i<N;i++){
-      const r=RR*Math.pow(Math.random(),.62), brazo=i%4, th=brazo*Math.PI/2+(r/RR)*5.4+(Math.random()+Math.random()+Math.random()-1.5)*.5*(.35+r/RR);
-      const grosor=(9*Math.pow(1-r/RR,1.3)+1.6)*(Math.random()+Math.random()+Math.random()-1.5);
-      pos[i*3]=Math.cos(th)*r; pos[i*3+1]=grosor; pos[i*3+2]=Math.sin(th)*r;
-      const c=paleta[brazo].clone().lerp(blanco,Math.max(0,.6-r/RR)*.9);
-      if(Math.random()<.08) c.copy(Math.random()<.5?rojo:blanco);
-      col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+      const r=RR*Math.pow(Math.random(),.62), brazo=i&3, th=brazo*1.5708+(r/RR)*5.4+gauss()*.5*(.35+r/RR)*disp;
+      pos[i*3]=Math.cos(th)*r; pos[i*3+1]=(9*Math.pow(1-r/RR,1.3)+1.6)*gro*gauss(); pos[i*3+2]=Math.sin(th)*r;
+      const b=paleta[brazo], m=Math.min(1,Math.max(0,.6-r/RR)*.9+pastel);
+      let cr=b[0]*(1-m)+blanco[0]*m, cg=b[1]*(1-m)+blanco[1]*m, cb=b[2]*(1-m)+blanco[2]*m;
+      if(Math.random()<.08){const q=Math.random()<.5?rojo:blanco; cr=q[0]; cg=q[1]; cb=q[2];}
+      col[i*3]=cr; col[i*3+1]=cg; col[i*3+2]=cb;
     }
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
-    const p=new THREE.Points(g,new THREE.PointsMaterial({map:texto,vertexColors:true,size:tam,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
-    p.frustumCulled=false; return p;
+    const p=new THREE.Points(g,new THREE.PointsMaterial({map:opt.glow?brillo:texto,vertexColors:true,size:tam,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
+    p.frustumCulled=false; galaxia.add(p);
   };
+  // estrellas grandes que guardan mensajes
+  const texEstrella=lienzo(128,128,g=>{g.translate(64,64); const gr=g.createRadialGradient(0,0,0,0,0,62); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.18,'rgba(255,255,255,.65)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.fillRect(-64,-64,128,128);
+    g.fillStyle='#fff'; for(let k=0;k<4;k++){g.rotate(Math.PI/2); g.beginPath(); g.moveTo(-5,0); g.lineTo(0,-62); g.lineTo(5,0); g.fill();}});
+  const colEst=[0xffe08a,0xff9ec2,0xbfe6ff,0xffffff,0xd9b8ff,0xffb38a];
+  const crearEstrellas=()=>{
+    for(let i=0;i<textosEstrellas.length;i++){
+      const sp=new THREE.Sprite(aditivo(texEstrella,colEst[i%colEst.length],1)), a=i*2.4+.5, r=38+i*9;
+      sp.position.set(Math.cos(a)*r, Math.sin(i*1.7)*14, Math.sin(a)*r);
+      sp.userData={texto:textosEstrellas[i],base:15+(i%3)*3,ph:R(0,6),k:1}; sp.scale.set(15,15,1);
+      galaxia.add(sp); estrellas.push(sp);
+    }
+  };
+  // líneas tenues que unen las estrellas con mensaje, como una constelación
+  const crearLineas=()=>{
+    const v=[], n=estrellas.length;
+    for(let i=0;i<n;i++) for(const j of [(i+1)%n,(i+3)%n]){const a=estrellas[i].position, b=estrellas[j].position; v.push(a.x,a.y,a.z,b.x,b.y,b.z);}
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+    galaxia.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xffd9e6,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false})));
+  };
+  // espacio de fondo: nebulosas de colores, estrellas lejanas, núcleo brillante y anillos de "Te amo"
+  const texNube=lienzo(256,256,g=>{
+    for(let k=0;k<14;k++){const x=40+Math.random()*176, y=40+Math.random()*176, r=40+Math.random()*60, gr=g.createRadialGradient(x,y,0,x,y,r);
+      gr.addColorStop(0,'rgba(255,255,255,.24)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.fillRect(0,0,256,256);}
+    g.globalCompositeOperation='destination-in'; const m=g.createRadialGradient(128,128,50,128,128,128); m.addColorStop(0,'rgba(0,0,0,1)'); m.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=m; g.fillRect(0,0,256,256);
+  });
+  const crearFondo=()=>{
+    fondo3=new THREE.Group(); fondo3.visible=modo3; scene.add(fondo3);
+    const cols=[0xff4f94,0x7a5cff,0x3fa0ff,0xffa94d,0xff7ac0,0x58d6ff];
+    for(let i=0;i<16;i++){
+      const sp=new THREE.Sprite(aditivo(texNube,cols[i%6],R(.07,.15))), r=R(280,560), a=R(0,6.283), el=R(-.5,.5), sz=R(260,480);
+      sp.position.set(Math.cos(a)*r*Math.cos(el),Math.sin(el)*r*.6,Math.sin(a)*r*Math.cos(el)); sp.scale.set(sz,sz,1); sp.material.rotation=R(0,6.283); fondo3.add(sp);
+    }
+    const p=[], c=[], tonos=[0xffffff,0xffe6c0,0xbfe0ff,0xffc4dc].map(hex);
+    for(let i=0;i<6000;i++){const r=R(500,1100), a=R(0,6.283), el=Math.asin(R(-1,1)), q=tonos[i&3];
+      p.push(r*Math.cos(el)*Math.cos(a),r*Math.sin(el),r*Math.cos(el)*Math.sin(a)); c.push(q[0],q[1],q[2]);}
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+    fondo3.add(new THREE.Points(g,new THREE.PointsMaterial({map:brillo,vertexColors:true,size:7,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+    const nucleo=new THREE.Sprite(aditivo(brillo,0xffd9a0,.55)); nucleo.scale.set(95,95,1); galaxia.add(nucleo);
+    const halo=new THREE.Sprite(aditivo(brillo,0xff6fa5,.12)); halo.scale.set(300,300,1); galaxia.add(halo);
+    [[175,0xffd27a,.28],[215,0xff8fb8,-.2],[255,0x8fd8ff,.14]].forEach(([rad,color,incl])=>{
+      const q=[]; for(let j=0;j<1400;j++){const a=j/1400*6.283; q.push(Math.cos(a)*rad+R(-1.2,1.2),R(-1.2,1.2),Math.sin(a)*rad+R(-1.2,1.2));}
+      const gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(q,3));
+      const pts=new THREE.Points(gg,new THREE.PointsMaterial({map:texto,color,size:2.6,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+      pts.rotation.x=incl; pts.rotation.z=R(-.2,.2); pts.frustumCulled=false; fondo3.add(pts); anillos.push(pts);
+    });
+  };
+  // se construye por partes para no congelar la pantalla mientras suenan las frases de Navidad
   const movil=innerWidth<700;
-  galaxia.add(capa(movil?14000:30000,3.4,150)); galaxia.add(capa(movil?500:1100,9,150));
-  galaxia.visible=false; scene.add(galaxia);
+  const pasos=[
+    ()=>capa(250000,1.3,150), ()=>capa(250000,1.3,150), ()=>capa(250000,1.3,150), ()=>capa(250000,1.3,150),
+    ()=>capa(30000,3.4,150), ()=>capa(1100,9,150),
+    ()=>capa(movil?160000:400000,.55,200,{disp:1.7,gro:3.2,pastel:.35,op:.55}), // polvo de estrellas hecho de "Te amo" diminutos
+    ()=>capa(movil?15000:40000,2.2,200,{disp:2.4,gro:4.5,pastel:.5,op:.2,glow:true}), // neblina luminosa
+    crearEstrellas, crearLineas, crearFondo
+  ];
+  (function sig(){const p=pasos.shift(); if(!p) return; p(); setTimeout(sig,40);})();
 }
 window.__prepararUniverso=construirGalaxia;
 window.__mostrarUniverso=()=>{
   construirGalaxia();
   lirioGrupo.visible=false; aura.visible=false; polvo.visible=false; luci.visible=false; for(const p of petalos) p.visible=false;
-  galaxia.visible=true; modo3=true; t3=performance.now(); libre=false;
+  galaxia.visible=true; modo3=true; t3=performance.now(); libre=false; if(fondo3) fondo3.visible=true;
+  document.documentElement.style.background=document.body.style.background='radial-gradient(ellipse at 50% 55%,#2b1245 0,#13091f 45%,#04020a 100%)';
   document.body.classList.add('universo');
 };
 seguirBt.onclick=()=>{seguirBt.classList.remove('on'); seguirBt.style.pointerEvents='none'; construirGalaxia(); navidad();};
@@ -732,7 +822,14 @@ let ultimoF=performance.now();
       if(!finalDesde) finalDesde=performance.now();
       if(performance.now()-finalDesde>4500) seguirBt.classList.add('on');
     }else{finalDesde=0; seguirBt.classList.remove('on');}
-  }else galaxia.rotation.y+=dt*.035;
+  }else{
+    galaxia.rotation.y+=dt*.035;
+    if(fondo3){ fondo3.rotation.y-=dt*.004; anillos.forEach((a,i)=>a.rotation.y+=dt*(.02+i*.012)*(i%2?-1:1)); }
+    for(const st of estrellas){
+      const d=st.userData, dc=st.getWorldPosition(V(0,0,0)).distanceTo(cam.position); d.k+=(1-d.k)*.06;
+      const sz=Math.max(d.base,.055*dc)*(1+.14*Math.sin(t*2+d.ph))*d.k; st.scale.set(sz,sz,1);
+    }
+  }
   caerPetalos(t,dt); luciernagas(t,dt); estrellaFugaz(t,dt); rafaga(dt);
   polvo.material.size=1.5*(1+.15*Math.sin(t*1.7));
   // los idiomas pasan uno por uno
