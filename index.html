@@ -66,13 +66,14 @@ body.fon #cita{opacity:0!important}
 #tit2{position:static;font-size:clamp(46px,13vw,76px)}
 #seguir{bottom:130px;left:50%;margin-left:-69px;width:138px;height:126px;border:0;padding:0 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4a7b8'/%3E%3Cstop offset='1' stop-color='%23a93b5a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:600 24px 'Dancing Script',cursive;text-shadow:0 0 8px #5a1226;filter:drop-shadow(0 0 16px #e0708a99);opacity:0;pointer-events:none;transition:opacity 1.4s;animation:lat 1.6s infinite;z-index:7}
 #seguir.on{opacity:1;pointer-events:auto}
-#amor3{left:0;width:100%;bottom:11%;text-align:center;font:400 clamp(40px,11vw,64px)/1.15 'Great Vibes','Dancing Script',cursive;color:#fff1e6;text-shadow:0 0 18px #e0708a,0 0 4px #000;opacity:0;pointer-events:none;transition:opacity 3s 4s}
+#amor3{left:0;width:100%;bottom:3.5%;text-align:center;font:400 clamp(24px,5.2vw,40px)/1.15 'Great Vibes','Dancing Script',cursive;color:#fff1e6;text-shadow:0 0 14px #e0708a,0 0 3px #000;opacity:0;pointer-events:none}
 #amor3 .co{color:#ff7fa6;text-shadow:0 0 14px #ff4f94}
-#amor3 small{display:block;margin-top:4px;font:italic 500 clamp(16px,4.4vw,21px)/1.3 'Cormorant Garamond',Georgia,serif;color:#f6d6da;letter-spacing:.02em;text-shadow:0 0 8px #000}
-body.universo #amor3{opacity:1}
+#amor3 small{display:block;margin:2px auto 0;max-width:min(86vw,520px);font:italic 500 clamp(13px,3.3vw,17px)/1.3 'Cormorant Garamond',Georgia,serif;color:#f6d6da;letter-spacing:.02em;text-shadow:0 0 8px #000}
+body.universo #amor3{animation:amorVida 13s ease 3s forwards}
+@keyframes amorVida{0%{opacity:0}15%{opacity:1}72%{opacity:1}100%{opacity:0}}
 body.universo #hud,body.universo #ver,body.universo #cita,body.universo #seguir,body.universo #rep,body.universo #pausa{display:none!important}
 body.fon #amor3{opacity:0!important}
-#cierre{top:0;left:0;width:100%;height:100%;z-index:70;background:radial-gradient(circle at 50% 42%,rgba(64,18,42,.55) 0,rgba(10,4,14,.93) 72%);opacity:0;pointer-events:none;transition:opacity 2.2s}
+#cierre{top:0;left:0;width:100%;height:100%;z-index:70;background:radial-gradient(circle at 50% 42%,rgba(64,18,42,.82) 0,rgba(10,4,14,.97) 72%);opacity:0;pointer-events:none;transition:opacity 2.2s}
 #cierre.on{opacity:1;pointer-events:auto}
 #cierreCv,#cierreCv2{position:absolute;inset:0;width:100%;height:100%}
 #cierreTxt{position:absolute;left:0;width:100%;text-align:center;font:400 clamp(36px,10vw,64px)/1.2 'Great Vibes','Dancing Script',cursive;color:#fff1e6;text-shadow:0 0 18px #e0708a,0 0 4px #000;opacity:0;transition:opacity 1.2s;pointer-events:none}
@@ -107,6 +108,9 @@ body:not(.universo) #volver{display:none}
 #cartaSig{position:fixed;display:none;bottom:16px;left:50%;transform:translateX(-50%);margin:0;z-index:3}
 #cartaSig.on{display:flex;animation:aparece 1.4s forwards}
 #navidad.leyendo #tit2,#navidad.leyendo #linea2{display:none}
+#transi{position:fixed;top:0;left:0;width:100%;height:100%;z-index:65;pointer-events:none;opacity:0;transition:opacity .4s}
+#transi.on{opacity:1}
+body.cerrando #amor3,body.cerrando #pista,body.cerrando #volver,body.cerrando #son,body.cerrando #lista,body.cerrando #panel{opacity:0!important;pointer-events:none!important;transition:opacity .8s!important}
 </style>
 </head>
 <body>
@@ -123,6 +127,7 @@ body:not(.universo) #volver{display:none}
 <button id="volver" class="cor"><i>◎</i><small>Universo</small></button>
 <div id="poema"><div id="poemaCard"><div id="poemaTit"></div><div id="poemaTxt"></div></div><button id="poemaSalir" class="cor"><i>✕</i><small>Elegir otra estrella</small></button></div>
 <div id="foto"><div id="marcoFoto"><img id="fotoImg" alt="Nuestra foto"><div id="fotoVacia">Aquí aparecerá tu foto ♥<small>Sube una imagen llamada foto.jpg junto a index.html</small></div><p>Mi estrella más brillante ♥</p></div><button id="fotoSalir" class="cor"><i>✕</i><small>Elegir otra estrella</small></button></div>
+<canvas id="transi"></canvas>
 <div id="cierre"><canvas id="cierreCv"></canvas><canvas id="cierreCv2"></canvas><div id="cierreTxt"></div><button id="seguirExp">Seguir explorando</button></div>
 <audio id="mus" src="cancion.mp3.mp3" preload="auto"></audio>
 <button id="son" class="cor"><i>♪</i><small>Música</small></button>
@@ -295,9 +300,39 @@ function nieveLoop(){
     c.globalCompositeOperation='source-over'; c.globalAlpha=1;
   })(antes);
 }
+function transicionCorazones(alMedio){
+  const cv=document.getElementById('transi'), g=cv.getContext('2d'), W=cv.width=innerWidth, H=cv.height=innerHeight, cx=W/2, cy=H/2;
+  cv.classList.add('on');
+  const sp=['#d9577a','#ee93a8','#f8cdd0','#fff4e6'].map(c=>{const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d');
+    q.translate(24,24); q.shadowColor=c; q.shadowBlur=7; q.fillStyle=c; q.beginPath(); q.moveTo(0,10); q.bezierCurveTo(16,-1,10,-14,0,-6); q.bezierCurveTo(-10,-14,-16,-1,0,10); q.fill(); return o;});
+  const lim=x=>Math.max(0,Math.min(1,x)), N=W<700?170:300;
+  const hs=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H*1.2,s:8+Math.random()*18,v:.25+Math.random()*.6,f:Math.random()*6,t:Math.floor(Math.random()*4),r:Math.random(),ta:Math.random()*1.2}));
+  const T1=2.3, t0=performance.now(); let medio=false;
+  (function f(now){
+    const T=(now-t0)/1000;
+    if(T>4.3){g.clearRect(0,0,W,H); cv.classList.remove('on'); return;}
+    requestAnimationFrame(f);
+    g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H);
+    // el fondo se oscurece mientras suben los corazones y se aclara al dispersarse
+    const velo=T<T1?lim(T/1.6)*.94:.94*(1-lim((T-T1)/1.7)); g.fillStyle='rgba(12,4,16,'+velo+')'; g.fillRect(0,0,W,H);
+    g.globalCompositeOperation='lighter';
+    if(T>=1.7&&!medio){medio=true; alMedio();}
+    for(const h of hs){
+      const ty=Math.min(T,T1); let x=h.x+Math.sin(ty*.9+h.f)*14, y=(((h.y-ty*h.v*70)%(H*1.2))+H*1.2)%(H*1.2)-H*.1, al=lim((T-h.ta)/.8)*.9, sz=h.s;
+      if(T>T1){
+        const q=lim((T-T1)/1.9), eo=1-Math.pow(1-q,3);
+        const px=h.x+Math.sin(T1*.9+h.f)*14, py=(((h.y-T1*h.v*70)%(H*1.2))+H*1.2)%(H*1.2)-H*.1;
+        const dx=px-cx, dy=py-cy, L=Math.hypot(dx,dy)||1, d=eo*Math.max(W,H)*(.35+h.r*.9);
+        x=px+dx/L*d; y=py+dy/L*d; al*=1-q; sz=h.s*(1+eo*1.4);
+      }
+      if(al<.01) continue; g.globalAlpha=al; const d2=sz*2; g.drawImage(sp[h.t],x-d2/2,y-d2/2,d2,d2);
+    }
+    g.globalAlpha=1;
+  })(t0);
+}
 function cierre(){
   const el=document.getElementById('cierre'), cvA=document.getElementById('cierreCv'), cvB=document.getElementById('cierreCv2'), txt=document.getElementById('cierreTxt'), btn=document.getElementById('seguirExp');
-  el.classList.add('on'); txt.innerHTML=''; txt.classList.remove('on'); btn.classList.remove('on');
+  el.classList.add('on'); document.body.classList.add('cerrando'); txt.innerHTML=''; txt.classList.remove('on'); btn.classList.remove('on');
   delete cvA.dataset.fin; cvA.getContext('2d').setTransform(1,0,0,1,0,0);
   const W=cvB.width=innerWidth, H=cvB.height=innerHeight, g=cvB.getContext('2d');
   const sp=['#d9577a','#ee93a8','#f8cdd0','#fff4e6'].map(c=>{const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d');
@@ -350,10 +385,10 @@ function cierre(){
       if(T>12&&!hayBtn){hayBtn=true; btn.classList.add('on');}
     })(t0);
   };
-  btn.onclick=()=>el.classList.remove('on');
+  btn.onclick=()=>{el.classList.remove('on'); document.body.classList.remove('cerrando');};
   const fuentes=(document.fonts&&document.fonts.load?Promise.race([document.fonts.load('200px "Great Vibes"','Te amo'),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).catch(()=>{});
   // 1) primero el corazón de túnel que se forma y se dispersa, igual que al inicio
-  formacion(cvA,()=>{fuentes.then(()=>setTimeout(arrancar,900));});
+  formacion(cvA,()=>{fuentes.then(()=>setTimeout(arrancar,3300));}); // la última parte aparece cuando los corazones ya se dispersaron
 }
 function navidad(){
   navEl.classList.remove('formando2'); navEl.classList.add('on');
@@ -923,8 +958,13 @@ function construirGalaxia(){
     const plano=new THREE.Group(); plano.rotation.x=-Math.PI/2; corazonGrupo.add(plano); // el corazón queda acostado sobre la galaxia
     const pc=th=>[Math.pow(Math.sin(th),3)*16, 13*Math.cos(th)-5*Math.cos(2*th)-2*Math.cos(3*th)-Math.cos(4*th)+2.5], K=5.4;
     const n=textosEstrellas.length;
+    // reparto por longitud de arco: ninguna estrella queda pegada a otra, ni en la punta ni en la muesca
+    const tabla=[0]; let prev=pc(0);
+    for(let k=1;k<=2400;k++){const q=pc(k/2400*Math.PI*2); tabla.push(tabla[k-1]+Math.hypot(q[0]-prev[0],q[1]-prev[1])); prev=q;}
+    const totalArco=tabla[2400];
+    const thEn=sObj=>{let k=1; while(k<2400&&tabla[k]<sObj) k++; const m=(sObj-tabla[k-1])/Math.max(1e-9,tabla[k]-tabla[k-1]); return (k-1+m)/2400*Math.PI*2;};
     for(let i=0;i<n;i++){
-      const [hx,hy]=pc(Math.PI*2*(i+.5)/n), sp=new THREE.Sprite(aditivo(texEstrella,colEst[i%colEst.length],1));
+      const [hx,hy]=pc(thEn((i+.5)*totalArco/n)), sp=new THREE.Sprite(aditivo(texEstrella,colEst[i%colEst.length],1));
       sp.position.set(hx*K,hy*K,0);
       sp.userData={texto:textosEstrellas[i],num:i+1,base:15+(i%3)*3,ph:R(0,6),k:1}; sp.scale.set(15,15,1);
       plano.add(sp); estrellas.push(sp);
@@ -1097,9 +1137,12 @@ window.__mostrarUniverso=()=>{
 };
 seguirBt.onclick=()=>{
   seguirBt.classList.remove('on'); seguirBt.style.pointerEvents='none';
-  prewarm=true; // el lirio ya no se ve: se libera la GPU para preparar el universo
-  lirioGrupo.visible=false; aura.visible=false; polvo.visible=false; luci.visible=false; for(const p of petalos) p.visible=false;
-  construirGalaxia(); navidad();
+  transicionCorazones(()=>{
+    prewarm=true; // el lirio ya no se ve: se libera la GPU para preparar el universo
+    lirioGrupo.visible=false; aura.visible=false; polvo.visible=false; luci.visible=false; for(const p of petalos) p.visible=false;
+    navidad();
+    setTimeout(construirGalaxia,2600); // se arma después de la transición, mientras suenan las frases
+  });
 };
 let ultimoF=performance.now(), fpsN=0, fpsT=performance.now(), nivelCal=0;
 function aplicarCalidad(){ // si el equipo va lento, se aligera lo menos importante sin que se note
